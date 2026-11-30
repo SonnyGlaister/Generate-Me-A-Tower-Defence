@@ -1620,6 +1620,14 @@ PrefabInstance:
       propertyPath: baseObject
       value: 
       objectReference: {fileID: 847476228}
+    - target: {fileID: 6838249194819605554, guid: 0498caf2df37c42ffbf87f1fc4f33a49, type: 3}
+      propertyPath: towers.Array.size
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 6838249194819605554, guid: 0498caf2df37c42ffbf87f1fc4f33a49, type: 3}
+      propertyPath: 'towers.Array.data[2]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 10291138d2cf8fe46b9bc469d243fa5a, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
