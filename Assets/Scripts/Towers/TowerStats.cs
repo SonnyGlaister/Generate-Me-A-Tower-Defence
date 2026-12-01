@@ -22,6 +22,12 @@ public class TowerStats
     [Tooltip("How far enemies are pushed back along the route, in units.")]
     public float knockback;
 
+    [Header("Imaginary (Summons)")]
+    public SummonType summonType;
+    public float timer;
+    public int spawnAmount;
+
+
     public TowerStats Copy() => (TowerStats)MemberwiseClone();
 
     public void Add(TowerStats bonus)
