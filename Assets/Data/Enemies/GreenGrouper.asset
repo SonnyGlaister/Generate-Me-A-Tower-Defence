@@ -19,6 +19,7 @@ MonoBehaviour:
   reward: 1
   damageToBase: 3
   pressurePerHit: 1
+  knockbackResistance: 0
   scale: 1
   useFactionColor: 1
   customColor: {r: 0, g: 0, b: 0, a: 0}

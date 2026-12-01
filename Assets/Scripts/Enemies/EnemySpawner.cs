@@ -119,14 +119,22 @@ public class EnemySpawner : MonoBehaviour
     }
     IEnumerator SpawnEnemies()
     {
+        enemies = waves[waveNum].enemies;
         spawning = true; //Indicate that spawning has started so that we don't make more coroutines
         // For all blocks
 
         for (int i = 0; i < enemies.Length; i++)
         {
-            SpawnEnemy(enemies[i]);
-            spawnedBlockTotal++;
-            yield return new WaitForSeconds(0.5f);
+            // Spawn the enemy type of the current block for the amount specified. Call for delay between spawns
+            SpawnEnemy(enemies[i].enemyType);
+            for (int j = 1; j< enemies[i].enemyAmount; j++)
+            {
+                yield return new WaitForSeconds(enemies[i].delayBetween);
+                SpawnEnemy(enemies[i].enemyType);
+            }
+            // Track total spawned blocks and incur delay between spawn groups
+            spawnedBlockTotal += 1;
+            yield return new WaitForSeconds(enemies[i].delayAfterGroup);
         }
         spawning = false;
     }
@@ -215,4 +223,3 @@ public class EnemySpawner : MonoBehaviour
     }
 }
     
-

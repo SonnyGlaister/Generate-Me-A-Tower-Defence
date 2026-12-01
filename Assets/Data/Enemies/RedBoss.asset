@@ -14,11 +14,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   displayName: Boss
   faction: {fileID: 11400000, guid: 9acb1286769f641cc9ee05eccd5086e1, type: 2}
-  maxHealth: 80
+  maxHealth: 60
   speed: 1
   reward: 30
   damageToBase: 6
   pressurePerHit: 1
+  knockbackResistance: 0
   scale: 1.5
   useFactionColor: 1
   customColor: {r: 1, g: 1, b: 1, a: 1}

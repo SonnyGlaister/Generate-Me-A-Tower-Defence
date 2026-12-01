@@ -14,11 +14,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   displayName: Speeder
   faction: {fileID: 11400000, guid: 20d397e50f5a3f24bb75ac1984960296, type: 2}
-  maxHealth: 2
-  speed: 5
+  maxHealth: 1
+  speed: 4
   reward: 1
   damageToBase: 3
   pressurePerHit: 1
+  knockbackResistance: 0
   scale: 1
   useFactionColor: 1
   customColor: {r: 1, g: 1, b: 1, a: 1}
