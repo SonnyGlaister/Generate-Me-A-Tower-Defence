@@ -684,7 +684,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   enemyPrefab: {fileID: 8619738070640230305, guid: 2aba422435ea081418e8d3fedd41616b, type: 3}
   WaveCount: 50
-<<<<<<< HEAD
   SetupDuration: 5
   enemyTypes:
   - {fileID: 11400000, guid: 0c59c052e1b5d4d34908c00f524be831, type: 2}
@@ -692,15 +691,6 @@ MonoBehaviour:
   - {fileID: 11400000, guid: e7293944b545044678faaf0b037079c7, type: 2}
   - {fileID: 11400000, guid: b8328e29a6038d04692a027b94f49ba7, type: 2}
   - {fileID: 11400000, guid: ee221d54f52c8a740ae206e4b6438cc0, type: 2}
-=======
-  SetupDuration: 0
-  enemyTypes:
-  - {fileID: 11400000, guid: 0c59c052e1b5d4d34908c00f524be831, type: 2}
-  - {fileID: 11400000, guid: 72c86ac9e7222493b907e5e10394c4cf, type: 2}
-  - {fileID: 11400000, guid: ee221d54f52c8a740ae206e4b6438cc0, type: 2}
-  - {fileID: 11400000, guid: b8328e29a6038d04692a027b94f49ba7, type: 2}
-  - {fileID: 11400000, guid: e7293944b545044678faaf0b037079c7, type: 2}
->>>>>>> origin/main
 --- !u!4 &864900003
 Transform:
   m_ObjectHideFlags: 0
@@ -1551,13 +1541,9 @@ MonoBehaviour:
   startingSkillPoints: 5
   startingBaseHealth: 10
   totalWaves: 50
-<<<<<<< HEAD
-  earlyCallSkillPointsPerSecond: 0
-=======
   pressureLimit: 5
   pressureAfterRevoke: 0.75
   pressureDecayPerSecond: 0.05
->>>>>>> origin/main
   spawner: {fileID: 864900002}
 --- !u!4 &2081817160
 Transform:
