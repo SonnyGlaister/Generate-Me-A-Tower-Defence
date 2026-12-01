@@ -3,6 +3,7 @@ using DG.Tweening;
 using UnityEngine;
 using UnityEngine.AI;
 using UnityEngine.UI;
+using System.Collections;
 
 public class EnemyController : MonoBehaviour
 {
@@ -25,7 +26,13 @@ public class EnemyController : MonoBehaviour
     public bool IsKnockedBack => knockRemaining > 0f;
 
     private int health;
-    private NavMeshAgent agent;
+    public NavMeshAgent agent;
+
+    // Event trigger when enemy dies
+    public event System.Action<EnemyController> Died;
+
+    // Event trigger when enemy spawns
+    public event System.Action<EnemyController> Spawned;
 
     // Knockback
     private Vector3[] route;
@@ -58,6 +65,20 @@ public class EnemyController : MonoBehaviour
         {
             bodyRenderer.material.color = definition.Tint;
         }
+
+        // Applying additional attributes
+
+        if (definition.specialAttributes != null)
+        {
+            foreach (EnemyAttributeDefinition attribute in definition.specialAttributes)
+            {
+                if (attribute != null)
+                {
+                    attribute.ApplyTo(this);
+                }
+            }
+        }
+        Spawned?.Invoke(this);
     }
 
     private void Update()
@@ -74,7 +95,6 @@ public class EnemyController : MonoBehaviour
         }
 
         if (agent.pathPending || !agent.hasPath) return;
-
         RemainingDistance = agent.remainingDistance;
         if (RemainingDistance <= agent.stoppingDistance)
         {
@@ -93,6 +113,8 @@ public class EnemyController : MonoBehaviour
         if (health <= 0)
         {
             IsAlive = false;
+            // On death, call listeners to trigger appropriate methods
+            Died?.Invoke(this);
             GameController.Instance.EnemyKilled(this);
             Destroy(gameObject);
         }
@@ -102,6 +124,8 @@ public class EnemyController : MonoBehaviour
     {
         if (!IsAlive) return;
         IsAlive = false;
+        // Reach end invokes death too
+        Died?.Invoke(this);
         GameController.Instance.EnemyReachedBase(Definition);
         Destroy(gameObject);
     }
