@@ -12,13 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 960ded0375504d0438f32a4bbbd1b251, type: 3}
   m_Name: Y5
   m_EditorClassIdentifier: 
-<<<<<<< HEAD:Assets/Data/SpawnBlocks/BlueSolo.asset
-  enemyType: {fileID: 11400000, guid: ee221d54f52c8a740ae206e4b6438cc0, type: 2}
-  enemyAmount: 1
-  delayBetween: 0
-=======
   enemyType: {fileID: 11400000, guid: e7293944b545044678faaf0b037079c7, type: 2}
   enemyAmount: 10
   delayBetween: 0.5
->>>>>>> origin/main:Assets/Data/Waves/Wave 10/Y5.asset
   delayAfterGroup: 0.5
