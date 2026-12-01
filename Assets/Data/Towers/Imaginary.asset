@@ -1,0 +1,82 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9180bb82f897d4d459c32a66b2d1fc36, type: 3}
+  m_Name: Imaginary
+  m_EditorClassIdentifier: 
+  displayName: Imaginary
+  color: {r: 0.8, g: 0, b: 1, a: 1}
+  icon: {fileID: 21300000, guid: e4ed59d553abc464f849475199affa7d, type: 3}
+  description: Summons hazards that harm enemies
+  prefab: {fileID: 4081280766730744292, guid: 47e474a01e21f8d48830bac6fb0081dd, type: 3}
+  tiers:
+  - name: Spike Production
+    icon: {fileID: 21300000, guid: e4ed59d553abc464f849475199affa7d, type: 3}
+    description: Produces spikes that sit until an enemy travels on top
+    model: {fileID: 106136567875253756, guid: af87d84d556f04142bc703b2b90fe592, type: 3}
+    spawnPrefab: {fileID: 351345497502755963, guid: 1f5ac01361aad4a478e4b1f671e8c11d, type: 3}
+    stats:
+      range: 2
+      cooldown: 5
+      damage: 1
+      aoeRadius: 0
+      projectiles: 0
+      piercing: 0
+      projectileSpeed: 0
+      knockback: 0
+      summonType: 1
+      timer: 0
+      spawnAmount: 0
+  - name: Bomb Production
+    icon: {fileID: 0}
+    description: Produces bombs that explode after a cooldown
+    model: {fileID: 140373759696092074, guid: 008b137f7aaaed0418506704a5344e84, type: 3}
+    spawnPrefab: {fileID: 5016044743627764523, guid: fa03fddd254187545b30eb75865a6a76, type: 3}
+    stats:
+      range: 2.2
+      cooldown: 4
+      damage: 2
+      aoeRadius: 2
+      projectiles: 0
+      piercing: 0
+      projectileSpeed: 0
+      knockback: 0
+      summonType: 2
+      timer: 5
+      spawnAmount: 0
+  - name: Mine Production
+    icon: {fileID: 0}
+    description: Produces mines that explode after an enemy travels on top
+    model: {fileID: 5331734715250598970, guid: 067ece66211336742bb015e7999b8735, type: 3}
+    spawnPrefab: {fileID: 8474383322009098338, guid: 51a0c7cd29bdaf448a93e43881004cc4, type: 3}
+    stats:
+      range: 2.2
+      cooldown: 3
+      damage: 4
+      aoeRadius: 3
+      projectiles: 0
+      piercing: 0
+      projectileSpeed: 0
+      knockback: 0
+      summonType: 3
+      timer: 0
+      spawnAmount: 0
+  perks:
+  - {fileID: 11400000, guid: 33a93fbd001a2934eb856262c15d007d, type: 2}
+  - {fileID: 11400000, guid: 979cfbacb46faa443b1a81cf13cf91d7, type: 2}
+  - {fileID: 11400000, guid: cfcec39c2cdc29449b4c9a07547adf2b, type: 2}
+  - {fileID: 11400000, guid: e11e2c58027dd5e4ca50b8d1024e89d4, type: 2}
+  - {fileID: 11400000, guid: e02eed40c57a1af4bb34b2ef4f970ec5, type: 2}
+  - {fileID: 11400000, guid: 5994ee2ab23123e4e9c3c247e49a3e86, type: 2}
+  startCost: 1
+  flatPriceCount: 2
+  costGrowth: 2
+  sellRefund: 0.7

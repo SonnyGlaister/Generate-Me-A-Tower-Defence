@@ -6,7 +6,6 @@ using System.Collections.Generic;
 public class EnemySpawner : MonoBehaviour
 {
     public EnemyController enemyPrefab;
-    public WaveDefinition[] waves;
     public int waveNum { get; private set; }
 
     private GameObject baseTarget;
@@ -18,23 +17,24 @@ public class EnemySpawner : MonoBehaviour
     private int blocks;
     private int blockTotal;
     private int spawnedBlockTotal = 0;
-    private EnemySpawnBlockDefinition[] enemies;
+    private EnemyDefinition[] enemies;
     public float SetupTimeRemaining { get; private set; }
 
     // GameController info
-    public int WaveCount => waves.Length;
-    public float SetupDuration => waves[waveNum].startTime;
+    public int WaveCount = 10;
+    public float SetupDuration;
     public int TotalThisWave { get; private set; }
     public int SpawnedThisWave { get; private set; }
-
-    // Distinct enemy types across all waves
-    public EnemyDefinition[] enemyTypes =>
-        waves.Where(w => w != null)
-             .SelectMany(w => w.enemies)
-             .Where(b => b != null && b.enemyType != null)
-             .Select(b => b.enemyType)
-             .Distinct()
-             .ToArray();
+    private float difficultyBudget;
+    public EnemyDefinition[] enemyTypes;
+    
+    private class EnemyGroup
+    {
+        public EnemyDefinition enemy;
+        public int groupSize;
+        public float groupCost;
+        public float amountSpentOnFaction;
+    }
 
     // Start is called before the first frame update
     void Start()
@@ -69,13 +69,14 @@ public class EnemySpawner : MonoBehaviour
 
     public void ResetSpawner()
     {
-        waveNum = GameController.Instance.currentWave;
+        waveNum = GameController.Instance.currentWave + 1;
         spawnedBlockTotal = 0;
         SpawnedThisWave = 0;
-        SetupTimeRemaining = waves[waveNum].startTime;
-        blocks = waves[waveNum].enemies.Length;
-        blockTotal = blocks;
-        TotalThisWave = waves[waveNum].enemies.Sum(b => b.enemyAmount);
+        difficultyBudget = GetWaveDifficulty(waveNum - 1);
+        enemies = GetWaveEnemies(difficultyBudget);
+        blockTotal = enemies.Length;
+        TotalThisWave = enemies.Length;
+        SetupTimeRemaining = SetupDuration;
     }
 
     public float SkipSetup()
@@ -88,10 +89,18 @@ public class EnemySpawner : MonoBehaviour
     public void GetComposition(List<(EnemyDefinition def, int count)> into)
     {
         into.Clear();
-        if (waves == null || waveNum >= waves.Length) return;
-        foreach (var grp in waves[waveNum].enemies.Where(b => b != null && b.enemyType != null)
-                                                  .GroupBy(b => b.enemyType))
-            into.Add((grp.Key, grp.Sum(b => b.enemyAmount)));
+        if (enemies == null) return;
+
+        foreach (var grp in enemies
+            .Where(e => e != null)
+            .GroupBy(e => e))
+        {
+            into.Add((
+                grp.Key, 
+                grp.Count()
+            ));            
+        }
+
     }
 
     // Check if in Setup stage, StartWave if not already
@@ -108,14 +117,12 @@ public class EnemySpawner : MonoBehaviour
         return false;
 
     }
-
-
-    // IEnumerator allows the method to return pauses for n amount of time. SpawnEnemies calls method SpawnEnemy on all enemies in block.
     IEnumerator SpawnEnemies()
     {
         enemies = waves[waveNum].enemies;
         spawning = true; //Indicate that spawning has started so that we don't make more coroutines
         // For all blocks
+
         for (int i = 0; i < enemies.Length; i++)
         {
             // Spawn the enemy type of the current block for the amount specified. Call for delay between spawns
@@ -140,6 +147,79 @@ public class EnemySpawner : MonoBehaviour
         enemy.Init(e);
         enemy.SetTargetDestination(baseTarget.transform.position);
     }
+
+    private float GetWaveDifficulty(float waveNumber)
+    {
+        return 55f * Mathf.Pow(1f + 0.15f, waveNumber);
+    }
+
+    private float GetEnemyDifficultyCost(EnemyDefinition enemy)
+    {
+        float speedCost = enemy.speed * 1.0f;
+        float healthCost = enemy.maxHealth * 3.0f;
+        float damageCost = enemy.damageToBase *1.0f;
+        return speedCost + healthCost + damageCost;
+    }
+
+    private float GetSpawnBlockCost(EnemySpawnBlockDefinition block)
+    {
+        if (block == null || block.enemyType == null)
+        {
+            return 0f;
+        }
+        return GetEnemyDifficultyCost(block.enemyType) * block.enemyAmount;
+    }
+
+    private int GetGroupSize(EnemyDefinition enemy)
+    {
+        if (WaveCount <= 1) return enemy.maxGroupSize;
+
+        float progress = Mathf.Clamp01((float)(waveNum - 1) / (WaveCount - 1));
+        return Mathf.RoundToInt(Mathf.Lerp(enemy.minGroupSize, enemy.maxGroupSize, progress));
+    }
+
+    private EnemyDefinition[] GetWaveEnemies(float difficultyBudget)
+    {
+        List<EnemyDefinition> generatedEnemies = new();
+
+
+        var availableEnemies = enemyTypes
+            .Where(e => e != null && waveNum >= e.appearWave)
+            .Select(e => new EnemyGroup
+            {
+                enemy = e,
+                groupSize = GetGroupSize(e),
+                groupCost = GetGroupSize(e) * GetEnemyDifficultyCost(e),
+                amountSpentOnFaction = 0
+            })
+            .ToList();
+
+        // Even Distribution
+        float maxFactionPercentage = (float)1f / availableEnemies.Count;
+        float remainingBudget = difficultyBudget;
+        
+        while (availableEnemies.Count > 0)
+        {
+            var affordableEnemies = availableEnemies
+                .Where(e => e.groupCost <= remainingBudget && e.amountSpentOnFaction / difficultyBudget < maxFactionPercentage)
+                .ToList();
+            if (affordableEnemies.Count == 0)
+            {
+                // TODO: Find max spawnable enemies within budget here so it's not just like same enemies 3 rounds in a row early game
+                break;
+            }
+            var selected = affordableEnemies[Random.Range(0, affordableEnemies.Count)];
+
+
+            for (int i = 0; i < GetGroupSize(selected.enemy); i++)
+            {
+                generatedEnemies.Add(selected.enemy);
+            }
+            remainingBudget -= selected.groupCost;
+            selected.amountSpentOnFaction += selected.groupCost;
+        }
+
+        return generatedEnemies.ToArray();
+    }
 }
     
-
