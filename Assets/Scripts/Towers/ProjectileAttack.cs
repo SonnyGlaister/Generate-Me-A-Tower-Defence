@@ -1,4 +1,6 @@
+using DG.Tweening;
 using System.Collections.Generic;
+using Unity.Mathematics;
 using UnityEngine;
 
 // Projectile attack (Physical faction)
@@ -19,6 +21,9 @@ public class ProjectileAttack : TowerAttack
         foreach (EnemyController target in targets)
         {
             ProjectileController p = Instantiate(prefab, from, Quaternion.identity).GetComponent<ProjectileController>();
+            Vector3 angleFromTarget = transform.position - target.transform.position;
+            quaternion targetRotation = Quaternion.LookRotation(angleFromTarget);
+            transform.rotation = targetRotation;
             p.Launch(target.transform, Stats.damage, Stats.projectileSpeed, Stats.piercing, Stats.aoeRadius);
         }
         return true;

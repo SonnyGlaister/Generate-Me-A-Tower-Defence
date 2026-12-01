@@ -23,10 +23,11 @@ MonoBehaviour:
   scale: 1
   useFactionColor: 1
   customColor: {r: 1, g: 1, b: 1, a: 1}
-  modelPrefab: {fileID: 0}
+  modelPrefab: {fileID: 2948906668702931108, guid: 37a51df084443b64dba6f5ee1dfc7d1e, type: 3}
   tier: 1
   tierLabel: 
   icon: {fileID: 0}
+  specialAttributes: []
   description: 
   appearWave: 1
   minGroupSize: 5
