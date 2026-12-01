@@ -19,6 +19,9 @@ public class GameController : MonoBehaviour
     [Header("AI pressure")]
     [Tooltip("When pressure reaches this, the AI takes your most recent skill.")]
     public float pressureLimit = 5f;
+    [Header("Game speed")]
+    [Tooltip("Speeds the speed button cycles through.")]
+    public float[] speedSteps = { 1f, 2f };
     [Tooltip("After the AI takes a skill, pressure drops back to this fraction of the limit.")]
     [Range(0f, 1f)] public float pressureAfterRevoke = 0.75f;
     [Tooltip("Pressure that fades per second while the level is running.")]
@@ -38,6 +41,8 @@ public class GameController : MonoBehaviour
     public event Action<int> WaveStarted;
     public event Action<bool> GameEnded;
     public event Action<string, MessageType> MessageRequested;
+    public event Action<float> SpeedChanged;
+    public event Action<bool> PausedChanged;
 
     public FactionDefinition[] Factions { get; private set; }
     public GameStats Stats { get; } = new GameStats();
@@ -60,6 +65,10 @@ public class GameController : MonoBehaviour
     public bool HasGameStarted { get; private set; }
     public bool HasWaveStarted { get; private set; }
     public int currentWave { get; private set; }
+    public int SpeedIndex { get; private set; }
+    public float SpeedMultiplier =>
+        speedSteps != null && speedSteps.Length > 0 ? speedSteps[Mathf.Clamp(SpeedIndex, 0, speedSteps.Length - 1)] : 1f;
+    public bool IsPaused { get; private set; }
 
     public int TotalWaves
     {
@@ -81,7 +90,7 @@ public class GameController : MonoBehaviour
         skillPoints = startingSkillPoints;
         BaseHealth = startingBaseHealth;
         currentWave = 0;
-        Time.timeScale = 3f;
+        ApplyTimeScale();
     }
 
     private void OnDestroy()
@@ -213,6 +222,37 @@ public class GameController : MonoBehaviour
         IsGameOver = true;
         Time.timeScale = 0f;
         GameEnded?.Invoke(won);
+    }
+
+    // Game speed
+    public void CycleSpeed()
+    {
+        if (speedSteps == null || speedSteps.Length == 0) return;
+        SetSpeedIndex((SpeedIndex + 1) % speedSteps.Length);
+    }
+
+    public void SetSpeedIndex(int index)
+    {
+        if (speedSteps == null || speedSteps.Length == 0) return;
+        index = Mathf.Clamp(index, 0, speedSteps.Length - 1);
+        if (index == SpeedIndex) return;
+        SpeedIndex = index;
+        ApplyTimeScale();
+        SpeedChanged?.Invoke(SpeedMultiplier);
+    }
+
+    public void SetPaused(bool paused)
+    {
+        if (paused == IsPaused) return;
+        IsPaused = paused;
+        ApplyTimeScale();
+        PausedChanged?.Invoke(paused);
+    }
+
+    private void ApplyTimeScale()
+    {
+        if (IsGameOver) { Time.timeScale = 0f; return; }
+        Time.timeScale = IsPaused ? 0f : SpeedMultiplier;
     }
 
     // Scenes
