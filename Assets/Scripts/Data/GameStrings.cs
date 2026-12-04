@@ -66,4 +66,11 @@ public class GameStrings : ScriptableObject
     public string victoryTitle = "HUMANITY HOLDS";
     public string defeatTitle = "HQ OVERRUN";
     public string wavesSurvivedFormat = "{0} / {1} waves survived";
+
+    [Header("Speed controls")]
+    [Tooltip("{0} = speed multiplier, e.g. 1 or 2")]
+    public string speedFormat = "{0:0.#}x";
+    public string speedTooltipTitle = "Game Speed";
+    [Tooltip("{0} = hotkey")]
+    public string speedTooltip = "Switch between normal and fast speed.\nHotkey: {0}";
 }
