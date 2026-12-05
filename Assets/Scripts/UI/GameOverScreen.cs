@@ -53,7 +53,10 @@ public class GameOverScreen : MonoBehaviour
         statsText.text =
             Line("AI models stopped", st.enemiesKilled) + "\n" +
             Line($"{s.skillPointsName} earned", st.skillPointsEarned) + "\n" +
-            Line($"{s.skillPointsName} spent", st.skillPointsSpent) + "\n";
+            Line($"{s.skillPointsName} spent", st.skillPointsSpent) + "\n" +
+            Line($"{s.skillPointsName} lost to breaches", st.skillPointsLostToBreaches) + "\n" +
+            Line("Skills taken by the AI", st.perksLost) + "\n" +
+            Line("Branches locked", st.branchesLocked) + "\n";
 
         StringBuilder sb = new();
         foreach (FactionDefinition f in gc.Factions)

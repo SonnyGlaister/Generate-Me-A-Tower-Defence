@@ -20,6 +20,6 @@ public class ExplodingOnDeath : EnemyAttributeDefinition
         behaviour.radius = radius;
         behaviour.friendlyFire = friendlyFire;
         // When enemy reaches base, it inflicts explosion damage instead of 'reached base' damage
-        enemy.Definition.damageToBase = damage;
+        enemy.SkillPointsLostOnHit = damage;
     }
 }

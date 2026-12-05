@@ -42,9 +42,11 @@ public class PerkButton : MonoBehaviour
         PerkState state = pm.GetState(tower, index);
         button.interactable = state == PerkState.Available;
 
-        // Only show up to two steps past what you own, and nothing past a perk the AI took
-        bool hide = pm.GetState(tower, index - 2) != PerkState.Owned
-                 || pm.GetState(tower, index - 1) == PerkState.Revoked;
+        // A locked branch shows its owned perks as owned and every other perk as locked.
+        bool hide = state == PerkState.NeedsPrevious
+                 && !pm.WasTaken(perk)
+                 && (pm.GetState(tower, index - 2) != PerkState.Owned
+                     || pm.GetState(tower, index - 1) == PerkState.Revoked);
 
         description.text = GetTextboxText(hide ? PerkState.Hidden : state);
         background.enabled = !hide;
@@ -64,6 +66,9 @@ public class PerkButton : MonoBehaviour
                 break;
             case PerkState.NeedsPrevious:
                 overlay.sprite = prerequisiteRequiredSprite;
+                break;
+            case PerkState.Locked:
+                overlay.sprite = lockedSprite;
                 break;
             default: // Available
                 overlay.enabled = false;
@@ -85,7 +90,11 @@ public class PerkButton : MonoBehaviour
             case PerkState.Hidden:
                 return null;
             case PerkState.NeedsPrevious:
-                return "<b>???</b>\nNeeds previous perk";
+                return PerkManager.Instance.WasTaken(perk)
+                    ? $"<b>{perk.displayName}</b>\n{s.perkTakenLabel}\nNeeds previous perk"
+                    : "<b>???</b>\nNeeds previous perk";
+            case PerkState.Locked:
+                return $"<b>{perk.displayName}</b>\n{s.branchLockedLabel}";
             case PerkState.Revoked:
                 return $"<b>{perk.displayName}</b>\n{s.perkTakenLabel}";
             default:

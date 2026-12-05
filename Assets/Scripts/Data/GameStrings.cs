@@ -24,6 +24,8 @@ public class GameStrings : ScriptableObject
     public string skillTreeTitle = "Skill Tree";
     public string baseName = "Human HQ";
     public string baseHitFormat = "{0} breached {1} (-{2})";
+    [Tooltip("{0} = HQ name")]
+    public string skillPointsTooltip = "Spend on towers and skills.\nEarned by stopping AI models.\nLost when they reach {0}. Drop below 0 and the AI takes over.";
 
     [Header("Waves")]
     public string waveFormat = "Wave {0} / {1}";
@@ -37,10 +39,21 @@ public class GameStrings : ScriptableObject
     public string pressureLabel = "AI Pressure";
     public string atRiskFormat = "At risk: {0}";
     public string nothingAtRisk = "No skills at risk";
+    public string branchAtRiskFormat = "{0} branch lock";
+    public string noBranchAtRisk = "Nothing left to take or lock";
     public string perkTakenFormat = "The AI acquired your {0}";
     public string perkTakenLabel = "Acquired by the AI";
-    [Tooltip("{0} = HQ name, {1} = where the bar drops back to")]
-    public string pressureTooltip = "Every AI model that reaches {0} adds pressure. It slowly fades over time.\nWhen the bar fills, the AI takes your most recent skill and the bar drops back to {1:P0}.";
+    public string branchLockedFormat = "The AI locked your {0} branch";
+    public string branchLockedLabel = "Branch locked by the AI";
+    public string branchLockedTag = "LOCKED";
+    [Tooltip("{0} = HQ name")]
+    public string pressureTooltip = "Every AI model that reaches {0} adds pressure. It never fades.\nWhen the bar fills, the AI locks your most-used branch and the bar empties.\nA locked branch keeps its skills and can still build towers, but you can't buy skills in it.";
+    [Tooltip("{0} = how full (0-1), {1} = perks taken")]
+    public string pressureStagePerksFormat = "{0:P0}: the AI takes {1} skill(s)";
+    [Tooltip("{0} = how full (0-1)")]
+    public string pressureStageBranchFormat = "{0:P0}: the AI locks your most-used branch";
+    public string takenSoFarFormat = "Skills taken so far: {0}";
+    public string branchesLockedFormat = "Branches locked: {0}";
 
     [Header("Towers")]
     public string buildTowersButton = "Build  [B]";
