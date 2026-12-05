@@ -148,3 +148,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 35df797203ce2464c92957597f392abc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  explosion: {fileID: 5855498627554593241, guid: 47b54e11d8b1f2c4f829a43a047f0774, type: 3}

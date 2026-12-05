@@ -3,6 +3,7 @@ using UnityEngine;
 public class ProjectileController : MonoBehaviour
 {
     public float lifetime = 3f;
+    public GameObject hitEffect;
 
     private Rigidbody rb;
     private int damage;
@@ -30,6 +31,25 @@ public class ProjectileController : MonoBehaviour
     {
         EnemyController enemy = other.GetComponentInParent<EnemyController>();
         if (enemy == null || !enemy.IsAlive) return;
+
+        if (hitEffect != null)
+        {
+
+            Vector3 hitDirection = rb.velocity;
+            Transform arrowTip = transform.Find("ArrowTip");
+            Vector3 hitPosition = transform.position;
+            if (arrowTip != null)
+            {
+                hitPosition = arrowTip.transform.position;
+            }
+
+            Quaternion hitRotation = Quaternion.LookRotation(-hitDirection);
+            GameObject effect = Instantiate(hitEffect, hitPosition, hitRotation);
+
+            ParticleSystem particleEffect = effect.GetComponent<ParticleSystem>();
+            particleEffect.Play();
+            Destroy(effect, particleEffect.main.duration + particleEffect.main.startLifetime.constantMax);
+        }
 
         if (aoeRadius > 0f)
             foreach (EnemyController e in EnemyController.InRadius(enemy.transform.position, aoeRadius)) e.TakeDamage(damage);

@@ -10,6 +10,6 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 09636e466494eb94b808eb1167fac2d1, type: 3}
-  m_Name: GreenFlying
+  m_Name: RedFlying
   m_EditorClassIdentifier: 
   height: 3

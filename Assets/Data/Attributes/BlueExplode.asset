@@ -15,3 +15,4 @@ MonoBehaviour:
   damage: 2
   radius: 2.5
   friendlyFire: 1
+  explosionEffect: {fileID: 116245061774608440, guid: a071f344fe75c01408cf4a974dab3087, type: 3}
