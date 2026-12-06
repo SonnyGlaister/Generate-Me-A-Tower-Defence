@@ -25,6 +25,12 @@ public class EnemyController : MonoBehaviour
     public int Health => health;
     public bool IsKnockedBack => knockRemaining > 0f;
 
+    private bool isLifted;
+    private float nextLiftTime;
+
+    public bool CanBeLifted =>
+        !isLifted && Time.time >= nextLiftTime;
+
     private int health;
     public NavMeshAgent agent;
 
@@ -201,6 +207,77 @@ public class EnemyController : MonoBehaviour
             agent.isStopped = false;
         }
     }
+
+    // Lift Function (Magic Faction)
+    public void LiftEnemy(float height, float duration, float cooldown, float ChanceToKILL)
+    {
+        if (!CanBeLifted)
+            return;
+
+        isLifted = true;
+        nextLiftTime = Time.time + cooldown;
+
+       
+
+        if (Random.value < ChanceToKILL)
+        {
+            SendToSpace();
+            return;
+        }
+
+        agent.isStopped = true;
+
+        Transform healthBar = transform.GetChild(0);
+
+        Transform visual = transform.childCount > 1
+            ? transform.GetChild(1)
+            : bodyRenderer.transform;
+
+        healthBar.DOLocalMoveY(height, 0.3f)
+                 .SetRelative();
+
+        visual.DOLocalMoveY(height, 0.3f)
+              .SetRelative()
+              .SetEase(Ease.OutQuad);
+
+        DOVirtual.DelayedCall(duration, () =>
+        {
+            healthBar.DOLocalMoveY(-height, 0.3f)
+                     .SetRelative();
+
+            visual.DOLocalMoveY(-height, 0.3f)
+                  .SetRelative()
+                  .SetEase(Ease.InQuad)
+                  .OnComplete(() =>
+                  {
+                      agent.isStopped = false;
+                      isLifted = false;
+                  });
+        });
+    }
+
+    private void SendToSpace()
+    {
+        agent.isStopped = true;
+
+        Transform healthBar = transform.GetChild(0);
+
+        Transform visual = transform.childCount > 1
+            ? transform.GetChild(1)
+            : bodyRenderer.transform;
+
+        healthBar.DOLocalMoveY(50f, 2f)
+                 .SetRelative();
+
+        visual.DOLocalMoveY(50f, 2f)
+              .SetRelative()
+              .SetEase(Ease.InBack)
+              .OnComplete(() =>
+              {
+                  TakeDamage(Health); // instantly kill
+              });
+    }
+
 
     private void SaveRoute()
     {
