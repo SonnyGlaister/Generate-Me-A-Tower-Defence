@@ -16,22 +16,51 @@ MonoBehaviour:
   skillTreeTitle: Skill Tree
   baseName: Human HQ
   baseHitFormat: '{0} breached {1} (-{2})'
+  skillPointsTooltip: 'Spend on towers and skills.
+
+    Earned by stopping AI models.
+
+    Lost
+    when they reach {0}. Drop below 0 and the AI takes over.'
   waveFormat: Wave {0} / {1}
   waveBannerFormat: WAVE {0}
   finalWave: FINAL WAVE
   startPrompt: Press Start, then build defences before the first wave arrives.
   startButton: Start
   waveClearedFormat: Wave {0} repelled
-  pressureLabel: Pressure
+  pressureLabel: AI Pressure
   atRiskFormat: 'At risk: {0}'
   nothingAtRisk: No skills at risk
+  branchAtRiskFormat: '{0} branch lock'
+  noBranchAtRisk: Nothing left to take or lock
   perkTakenFormat: The AI acquired your {0}
   perkTakenLabel: Acquired by the AI
-  pressureTooltip: 'Every AI model that reaches {0} adds pressure. It slowly fades
-    over time.
+  branchLockedFormat: The AI locked your {0} branch
+  branchLockedLabel: Branch locked by the AI
+  branchLockedTag: LOCKED
+  pressureTooltip: 'Every AI model that reaches {0} adds pressure. It never fades.
 
-    When the bar fills, the AI takes your most recent skill and the
-    bar drops back to {1:P0}.'
+    When
+    the bar fills, the AI locks your most-used branch and the bar empties.
+
+    A
+    locked branch keeps its skills and can still build towers, but you can''t buy
+    skills in it.'
+  pressureStagePerksFormat: '{0:P0}: the AI takes {1} skill(s)'
+  pressureStageBranchFormat: '{0:P0}: the AI locks your most-used branch'
+  takenSoFarFormat: 'Skills taken so far: {0}'
+  branchesLockedFormat: 'Branches locked: {0}'
+  buyButton: BUY
+  buyBackButton: BUY BACK
+  perkOwnedLabel: Owned
+  perkAtRiskLabel: Owned - the AI takes this next
+  requiresFormat: Requires {0}
+  requiresOr: ' or '
+  branchLockNextTag: LOCK NEXT
+  branchNextTag: NEXT
+  pressureStageFormat: STAGE {0}/{1}
+  nextWaveTitle: NEXT WAVE
+  breachTag: BREACH
   buildTowersButton: 'Build  [B]'
   hideTowersButton: 'Hide  [B]'
   nextCostFormat: next {0}
@@ -53,3 +82,8 @@ MonoBehaviour:
   victoryTitle: HUMANITY HOLDS
   defeatTitle: HQ OVERRUN
   wavesSurvivedFormat: '{0} / {1} waves survived'
+  speedFormat: '{0:0.#}x'
+  speedTooltipTitle: Game Speed
+  speedTooltip: 'Switch between normal and fast speed.
+
+    Hotkey: {0}'
