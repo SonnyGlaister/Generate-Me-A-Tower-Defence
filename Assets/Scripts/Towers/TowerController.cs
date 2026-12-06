@@ -30,6 +30,9 @@ public class TowerController : MonoBehaviour
 
     private float timer;
 
+    public bool isLifting = false;
+    public EnemyController currentLiftTarget;
+
     private void Awake() => Attack = GetComponent<TowerAttack>();
     private void OnEnable() => Towers.Add(this);
     private void OnDisable() => Towers.Remove(this);

@@ -7,18 +7,24 @@ using Unity.Mathematics;
 
 public class MagicAttack : TowerAttack
 {
-
-
     public override bool TryAttack()
     {
+        if (Tower.isLifting)
+        {
+            return false;
+        }
         EnemyController target =
-    Tower.FindTarget(e => e.CanBeLifted);
+        Tower.FindTarget(e => e.CanBeLifted);
 
         if (target == null)
             return false;
 
-        target.LiftEnemy(3f, Stats.liftTimer, Stats.liftCooldown, Stats.chancetoKILL);
+        Tower.isLifting = true;
+        Tower.currentLiftTarget = target;
 
+
+        target.LiftEnemy(3f, Stats.liftTimer, Stats.liftCooldown, Stats.chancetoKILL, Tower);
+        
         return true;
     }   
 

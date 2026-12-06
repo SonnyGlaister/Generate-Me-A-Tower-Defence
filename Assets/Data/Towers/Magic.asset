@@ -25,7 +25,7 @@ MonoBehaviour:
     spawnPrefab: {fileID: 0}
     stats:
       range: 5
-      cooldown: 1
+      cooldown: 3
       damage: 1
       aoeRadius: 0
       projectiles: 0

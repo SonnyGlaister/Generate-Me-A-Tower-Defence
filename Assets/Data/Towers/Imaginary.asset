@@ -16,7 +16,7 @@ MonoBehaviour:
   color: {r: 0.8, g: 0, b: 1, a: 1}
   icon: {fileID: 21300000, guid: e4ed59d553abc464f849475199affa7d, type: 3}
   description: Summons hazards that harm enemies
-  prefab: {fileID: 4081280766730744292, guid: 7577711632443634986edd5b03338f14, type: 3}
+  prefab: {fileID: 4081280766730744292, guid: 47e474a01e21f8d48830bac6fb0081dd, type: 3}
   tiers:
   - name: Spike Production
     icon: {fileID: 21300000, guid: e4ed59d553abc464f849475199affa7d, type: 3}
@@ -36,6 +36,8 @@ MonoBehaviour:
       timer: 0
       spawnAmount: 0
       liftTimer: 0
+      liftCooldown: 0
+      chancetoKILL: 0
   - name: Bomb Production
     icon: {fileID: 0}
     description: Produces bombs that explode after a cooldown
@@ -54,6 +56,8 @@ MonoBehaviour:
       timer: 5
       spawnAmount: 0
       liftTimer: 0
+      liftCooldown: 0
+      chancetoKILL: 0
   - name: Mine Production
     icon: {fileID: 0}
     description: Produces mines that explode after an enemy travels on top
@@ -72,6 +76,8 @@ MonoBehaviour:
       timer: 0
       spawnAmount: 0
       liftTimer: 0
+      liftCooldown: 0
+      chancetoKILL: 0
   perks:
   - {fileID: 11400000, guid: 33a93fbd001a2934eb856262c15d007d, type: 2}
   - {fileID: 11400000, guid: 979cfbacb46faa443b1a81cf13cf91d7, type: 2}

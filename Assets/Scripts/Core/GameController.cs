@@ -32,6 +32,7 @@ public class GameController : MonoBehaviour
 
     [Header("References")]
     public EnemySpawner spawner;
+    public EnemySpawner[] spawners;
 
     // Events
     public event Action<int> SkillPointsChanged;
@@ -235,7 +236,17 @@ public class GameController : MonoBehaviour
     private void SetupWave()
     {
         HasWaveStarted = false;
-        spawner.ResetSpawner();
+        if (spawners == null)
+        {
+            spawner.ResetSpawner();
+        } else
+        {
+            foreach (EnemySpawner tempSpawner in spawners)
+            {
+                tempSpawner.ResetSpawner();
+            }
+        }
+
         SetupStarted?.Invoke(currentWave);
     }
 

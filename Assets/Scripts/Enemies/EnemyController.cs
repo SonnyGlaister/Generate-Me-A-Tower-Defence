@@ -26,6 +26,7 @@ public class EnemyController : MonoBehaviour
     public bool IsKnockedBack => knockRemaining > 0f;
     public int SkillPointsLostOnHit { get; set; }
 
+    private Sequence liftSequence;
     private bool isLifted;
     private float nextLiftTime;
 
@@ -211,15 +212,12 @@ public class EnemyController : MonoBehaviour
     }
 
     // Lift Function (Magic Faction)
-    public void LiftEnemy(float height, float duration, float cooldown, float ChanceToKILL)
+    public void LiftEnemy(float height, float duration, float cooldown, float ChanceToKILL, TowerController tower)
     {
         if (!CanBeLifted)
             return;
 
         isLifted = true;
-        nextLiftTime = Time.time + cooldown;
-
-       
 
         if (Random.value < ChanceToKILL)
         {
@@ -235,26 +233,25 @@ public class EnemyController : MonoBehaviour
             ? transform.GetChild(1)
             : bodyRenderer.transform;
 
-        healthBar.DOLocalMoveY(height, 0.3f)
-                 .SetRelative();
+        healthBar.DOLocalMoveY(height, 0.3f).SetRelative();
 
-        visual.DOLocalMoveY(height, 0.3f)
-              .SetRelative()
-              .SetEase(Ease.OutQuad);
+        visual.DOLocalMoveY(height, 0.3f).SetRelative().SetEase(Ease.OutQuad);
 
         DOVirtual.DelayedCall(duration, () =>
         {
-            healthBar.DOLocalMoveY(-height, 0.3f)
-                     .SetRelative();
+            healthBar.DOLocalMoveY(-height, 0.3f).SetRelative();
 
             visual.DOLocalMoveY(-height, 0.3f)
-                  .SetRelative()
-                  .SetEase(Ease.InQuad)
-                  .OnComplete(() =>
-                  {
-                      agent.isStopped = false;
-                      isLifted = false;
-                  });
+                .SetRelative()
+                .SetEase(Ease.InQuad)
+                .OnComplete(() =>
+                {
+                    agent.isStopped = false;
+                    isLifted = false;
+                    nextLiftTime = Time.time + cooldown;
+                    tower.isLifting = false;
+                    tower.currentLiftTarget = null;
+                });
         });
     }
 
