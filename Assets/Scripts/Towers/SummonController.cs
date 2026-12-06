@@ -10,6 +10,7 @@ public class SummonController : MonoBehaviour
     private float aoeRadius;
     private float timer;
     private SummonType summonType;
+    [SerializeField] private GameObject explosion;
 
     // Start is called before the first frame update
 
@@ -48,6 +49,10 @@ public class SummonController : MonoBehaviour
         //     transform.position,
         //     aoeRadius
         // );
+
+        //Explosion effect
+
+        GameObject exp = Instantiate(explosion,gameObject.transform.position,Quaternion.identity);
 
         foreach (EnemyController e in EnemyController.InRadius(transform.position, aoeRadius)) e.TakeDamage(damage);
         Destroy(gameObject);

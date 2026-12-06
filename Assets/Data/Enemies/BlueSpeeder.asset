@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   displayName: Speeder
   faction: {fileID: 11400000, guid: 20d397e50f5a3f24bb75ac1984960296, type: 2}
-  maxHealth: 1
+  maxHealth: 2
   speed: 4
   reward: 1
   damageToBase: 3
@@ -27,6 +27,7 @@ MonoBehaviour:
   tier: 1
   tierLabel: 
   icon: {fileID: 0}
+  specialAttributes: []
   description: 
   appearWave: 10
   minGroupSize: 3

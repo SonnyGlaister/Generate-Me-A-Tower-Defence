@@ -282,4 +282,9 @@ public class EnemyController : MonoBehaviour
 
         return distance;
     }
+
+    public void applySpeedBoost(float speedMultiplier)
+    {
+        agent.speed = agent.speed * speedMultiplier;
+    }
 }

@@ -11,6 +11,7 @@ public class ExplodingOnDeath : EnemyAttributeDefinition
     public int damage;
     public float radius;
     public bool friendlyFire;
+    public GameObject explosionEffect;
     public override void ApplyTo(EnemyController enemy)
     {
         // addComponent associated to the relevant behaviour to the applied enemy.
@@ -19,7 +20,6 @@ public class ExplodingOnDeath : EnemyAttributeDefinition
         behaviour.damage = damage;
         behaviour.radius = radius;
         behaviour.friendlyFire = friendlyFire;
-        // When enemy reaches base, it inflicts explosion damage instead of 'reached base' damage
-        enemy.Definition.damageToBase = damage;
+        behaviour.explosionEffect = explosionEffect;
     }
 }

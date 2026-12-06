@@ -19,6 +19,7 @@ MonoBehaviour:
   reward: 0
   damageToBase: 4
   pressurePerHit: 4
+  knockbackResistance: 0.5
   scale: 1.4
   useFactionColor: 1
   customColor: {r: 0, g: 0, b: 0, a: 0}
@@ -29,3 +30,6 @@ MonoBehaviour:
   specialAttributes:
   - {fileID: 11400000, guid: 49bc26af09166144797cdc127823bd43, type: 2}
   description: 
+  appearWave: 20
+  minGroupSize: 1
+  maxGroupSize: 8

@@ -360,3 +360,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 35df797203ce2464c92957597f392abc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  explosion: {fileID: 595215591849723956, guid: fbe009324cb4560479898eef83b20d73, type: 3}

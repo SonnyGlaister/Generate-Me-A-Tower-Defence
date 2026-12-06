@@ -12,6 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5badee4ff360ce04286c0fe34200c6c5, type: 3}
   m_Name: YellowSplitting
   m_EditorClassIdentifier: 
-  splitAmount: 8
+  splitAmount: 6
   childEnemy: {fileID: 11400000, guid: eb2278ab09592d3448a489dceacdff37, type: 2}
   delayBetween: 0.2
