@@ -85,7 +85,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: e11e2c58027dd5e4ca50b8d1024e89d4, type: 2}
   - {fileID: 11400000, guid: e02eed40c57a1af4bb34b2ef4f970ec5, type: 2}
   - {fileID: 11400000, guid: 5994ee2ab23123e4e9c3c247e49a3e86, type: 2}
-  startCost: 1
+  startCost: 4
   flatPriceCount: 2
   costGrowth: 2
   sellRefund: 0.7

@@ -1585,6 +1585,8 @@ MonoBehaviour:
   - 1
   - 2
   spawner: {fileID: 864900002}
+  spawners:
+  - {fileID: 864900002}
 --- !u!4 &2081817160
 Transform:
   m_ObjectHideFlags: 0
