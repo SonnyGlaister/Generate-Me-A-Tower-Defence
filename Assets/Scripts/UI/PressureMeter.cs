@@ -116,18 +116,12 @@ public class PressureMeter : MonoBehaviour
     {
         content.DOKill(true);
         content.DOShakeAnchorPos(0.3f, 6f, 20).SetUpdate(true);
-        if (FloatingTextPool.Instance != null)
-            FloatingTextPool.Instance.SpawnScreen($"+{amount:0.#}", UITheme.Current.danger,
-                (Vector2)statusText.rectTransform.position, 0.8f);
     }
 
     private void OnPerkRevoked(PerkDefinition perk)
     {
         content.DOKill(true);
         content.DOPunchScale(Vector3.one * 0.12f, 0.35f, 1, 0f).SetUpdate(true);
-        if (FloatingTextPool.Instance != null)
-            FloatingTextPool.Instance.SpawnScreen($"-{perk.displayName}", UITheme.Current.danger,
-                (Vector2)statusText.rectTransform.position, 1f);
     }
 
     private void OnBranchLocked(TowerDefinition tower)
@@ -135,10 +129,6 @@ public class PressureMeter : MonoBehaviour
         content.DOKill(true);
         content.DOPunchScale(Vector3.one * 0.2f, 0.5f, 1, 0f).SetUpdate(true);
         content.DOShakeAnchorPos(0.5f, 12f, 25).SetUpdate(true);
-        if (FloatingTextPool.Instance != null)
-            FloatingTextPool.Instance.SpawnScreen(
-                string.Format(GameStrings.Current.branchLockedFormat, tower.displayName),
-                UITheme.Current.danger, (Vector2)statusText.rectTransform.position, 1.4f);
     }
 
     private (string, string, Color?) TooltipContent()
