@@ -24,6 +24,7 @@ public class EnemyController : MonoBehaviour
     public int MaxHealth => Definition != null ? Mathf.Max(1, Definition.maxHealth) : 1;
     public int Health => health;
     public bool IsKnockedBack => knockRemaining > 0f;
+    public int SkillPointsLostOnHit { get; set; }
 
     private bool isLifted;
     private float nextLiftTime;
@@ -59,6 +60,7 @@ public class EnemyController : MonoBehaviour
         Definition = definition;
         name = definition.displayName;
         health = definition.maxHealth;
+        SkillPointsLostOnHit = definition.skillPointsLostOnHit;
         transform.localScale = Vector3.one * definition.scale;
         agent.speed = definition.speed;
 
@@ -137,7 +139,7 @@ public class EnemyController : MonoBehaviour
         IsAlive = false;
         // Reach end invokes death too
         Died?.Invoke(this);
-        GameController.Instance.EnemyReachedBase(Definition);
+        GameController.Instance.EnemyReachedBase(this);
         Destroy(gameObject);
     }
 

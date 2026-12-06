@@ -2,7 +2,6 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -11,21 +10,25 @@ public class GameController : MonoBehaviour
     public static GameController Instance { get; private set; }
 
     [Header("Rules")]
+    [Tooltip("Skill points at the start. Models that reach HQ cost skill points; drop below 0 and you lose.")]
     public int startingSkillPoints = 5;
-    public int startingBaseHealth = 3;
     [Tooltip("Waves to play. 0 = every wave defined in the spawner (capped at that number either way).")]
     public int totalWaves = 2;
 
     [Header("AI pressure")]
-    [Tooltip("When pressure reaches this, the AI takes your most recent skill.")]
-    public float pressureLimit = 5f;
+    [Tooltip("Pressure needed to fill the meter. Each model that reaches HQ adds its Pressure Per Hit.")]
+    public float pressureLimit = 9f;
+    [Tooltip("What the AI does as the meter fills. After the last stage (or a branch lock) the meter empties.")]
+    public PressureStage[] pressureStages =
+    {
+        new PressureStage { at = 1f / 3f, perksLost = 1 },
+        new PressureStage { at = 2f / 3f, perksLost = 2 },
+        new PressureStage { at = 3f / 3f, perksLost = 3, locksBranch = true },
+    };
+
     [Header("Game speed")]
     [Tooltip("Speeds the speed button cycles through.")]
     public float[] speedSteps = { 1f, 2f };
-    [Tooltip("After the AI takes a skill, pressure drops back to this fraction of the limit.")]
-    [Range(0f, 1f)] public float pressureAfterRevoke = 0.75f;
-    [Tooltip("Pressure that fades per second while the level is running.")]
-    public float pressureDecayPerSecond = 0.05f;
 
     [Header("References")]
     public EnemySpawner spawner;
@@ -33,10 +36,10 @@ public class GameController : MonoBehaviour
     // Events
     public event Action<int> SkillPointsChanged;
     public event Action<int> PurchaseFailed;
-    public event Action<int, int> BaseHealthChanged;
     public event Action<EnemyDefinition, int> BaseHit;
     public event Action<float> PressureAdded;
-    public event Action PressureMaxed;
+    public event Action<PressureStage> PressureStageReached;
+    public event Action PressureReset;
     public event Action<int> SetupStarted;
     public event Action<int> WaveStarted;
     public event Action<bool> GameEnded;
@@ -56,11 +59,14 @@ public class GameController : MonoBehaviour
         private set { skillPoints = value; SkillPointsChanged?.Invoke(skillPoints); }
     }
 
+    // AI pressure
+    private const float StageEpsilon = 0.0001f;
     public float Pressure { get; private set; }
     public float Pressure01 => pressureLimit > 0f ? Mathf.Clamp01(Pressure / pressureLimit) : 0f;
+    public int StageIndex { get; private set; }
+    public PressureStage NextStage =>
+        pressureStages != null && StageIndex < pressureStages.Length ? pressureStages[StageIndex] : null;
 
-    public int BaseHealth { get; private set; }
-    public int MaxBaseHealth => startingBaseHealth;
     public bool IsGameOver { get; private set; }
     public bool HasGameStarted { get; private set; }
     public bool HasWaveStarted { get; private set; }
@@ -80,7 +86,6 @@ public class GameController : MonoBehaviour
     }
     public bool IsFinalWave => currentWave >= TotalWaves - 1;
 
-    // Lifecycle
     private void Awake()
     {
         Instance = this;
@@ -88,7 +93,6 @@ public class GameController : MonoBehaviour
         Factions = spawner.enemyTypes.Where(t => t != null && t.faction != null).Select(t => t.faction).Distinct().ToArray();
 
         skillPoints = startingSkillPoints;
-        BaseHealth = startingBaseHealth;
         currentWave = 0;
         ApplyTimeScale();
     }
@@ -101,28 +105,38 @@ public class GameController : MonoBehaviour
     private void Update()
     {
         if (IsGameOver || !HasGameStarted) return;
-
-        if (Pressure > 0f)
-            Pressure = Mathf.Max(0f, Pressure - pressureDecayPerSecond * Time.deltaTime);
-
         if (HasWaveStarted) CheckWaveEnd();
     }
 
-    // AI companies (end screen)
     public int GetTotalHits(FactionDefinition f) => f != null && totalHits.TryGetValue(f, out int v) ? v : 0;
 
     // AI pressure
     public void AddPressure(float amount)
     {
-        if (amount <= 0f || IsGameOver) return;
-        Pressure += amount;
+        if (amount <= 0f || IsGameOver || pressureLimit <= 0f) return;
+        Pressure = Mathf.Min(Pressure + amount, pressureLimit);
         PressureAdded?.Invoke(amount);
 
-        if (Pressure >= pressureLimit)
+        // One hit can cross more than one stage
+        while (NextStage != null && Pressure01 + StageEpsilon >= NextStage.at)
         {
-            Pressure = pressureLimit * pressureAfterRevoke;
-            PressureMaxed?.Invoke();
+            PressureStage stage = NextStage;
+            StageIndex++;
+            PressureStageReached?.Invoke(stage);
+
+            if (stage.locksBranch || NextStage == null)
+            {
+                ResetPressure();
+                return;
+            }
         }
+    }
+
+    private void ResetPressure()
+    {
+        Pressure = 0f;
+        StageIndex = 0;
+        PressureReset?.Invoke();
     }
 
     // Economy
@@ -156,33 +170,27 @@ public class GameController : MonoBehaviour
     }
 
     // HQ
-    public void EnemyReachedBase(EnemyDefinition definition)
+    public void EnemyReachedBase(EnemyController enemy)
     {
-        if (IsGameOver) return;
-        BaseHealth = Mathf.Max(BaseHealth - definition.damageToBase, 0);
-        BaseHealthChanged?.Invoke(BaseHealth, MaxBaseHealth);
-        BaseHit?.Invoke(definition, definition.damageToBase);
+        if (IsGameOver || enemy == null || enemy.Definition == null) return;
+        EnemyDefinition definition = enemy.Definition;
+        int lost = Mathf.Max(0, enemy.SkillPointsLostOnHit);
 
+        Stats.breaches++;
+        Stats.skillPointsLostToBreaches += lost;
         FactionDefinition f = definition.faction;
         if (f != null) totalHits[f] = GetTotalHits(f) + 1;
+
+        SkillPoints -= lost;
+        BaseHit?.Invoke(definition, lost);
+
+        if (SkillPoints < 0)
+        {
+            EndGame(false);
+            return;
+        }
+
         AddPressure(definition.pressurePerHit);
-
-        if (BaseHealth <= 0) EndGame(false);
-    }
-
-    // General damage to the base (i.e. explosions, aoe)
-    public void DamageToBase(EnemyDefinition definition, int damageVal)
-    {
-        if (IsGameOver) return;
-        BaseHealth = Mathf.Max(BaseHealth - damageVal, 0);
-        BaseHealthChanged?.Invoke(BaseHealth, MaxBaseHealth);
-        BaseHit?.Invoke(definition, definition.damageToBase);
-
-        FactionDefinition f = definition.faction;
-        if (f != null) totalHits[f] = GetTotalHits(f) + 1;
-        AddPressure(definition.pressurePerHit);
-
-        if (BaseHealth <= 0) EndGame(false);
     }
 
     // Messages

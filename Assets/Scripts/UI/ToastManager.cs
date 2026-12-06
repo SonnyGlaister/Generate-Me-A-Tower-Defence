@@ -1,13 +1,15 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-// Stacked messages, newest on top
+// Stacked messages
 public class ToastManager : MonoBehaviour
 {
     public ToastView toastTemplate;
     public Transform stackParent;
     public int maxToasts = 3;
     public float duration = 2.6f;
+    [Tooltip("On: newest message stays at the bottom of the stack, nearest the hub.")]
+    public bool newestAtBottom = true;
 
     private readonly List<ToastView> active = new();
     private GameController gc;
@@ -15,6 +17,7 @@ public class ToastManager : MonoBehaviour
     private void Start()
     {
         gc = GameController.Instance;
+        toastTemplate.gameObject.SetActive(false);
         if (gc != null) gc.MessageRequested += Show;
     }
 
@@ -38,7 +41,8 @@ public class ToastManager : MonoBehaviour
 
         ToastView view = Instantiate(toastTemplate, stackParent);
         view.gameObject.SetActive(true);
-        view.transform.SetAsFirstSibling();
+        if (newestAtBottom) view.transform.SetAsLastSibling();
+        else view.transform.SetAsFirstSibling();
         view.Play(message, type, duration, () => active.Remove(view));
         active.Add(view);
     }

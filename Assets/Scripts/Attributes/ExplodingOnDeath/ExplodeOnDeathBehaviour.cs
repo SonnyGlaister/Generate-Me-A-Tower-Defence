@@ -78,7 +78,8 @@ public class ExplodeOnDeathBehaviour : MonoBehaviour
             {
                 if (ObjectsInRadius[i].gameObject.tag == "Base")
                 {
-                    GameController.Instance.DamageToBase(enemy.Definition, damage);
+                    // Need to change damage used here from enemy damage to explosion damage
+                    GameController.Instance.EnemyReachedBase(enemy);
                 }
             }
 

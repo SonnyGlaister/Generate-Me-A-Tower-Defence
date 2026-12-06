@@ -1,5 +1,7 @@
 using UnityEngine;
-using System.Collections.Generic; //Added for list
+using System.Collections.Generic;
+using UnityEngine.Serialization;
+
 // A model by an AI company.
 [CreateAssetMenu(menuName = "Game/Enemy")]
 public class EnemyDefinition : ScriptableObject
@@ -10,8 +12,11 @@ public class EnemyDefinition : ScriptableObject
     [Header("Stats")]
     public int maxHealth;
     public float speed;
+    [Tooltip("Skill points gained when this model is stopped.")]
     public int reward;
-    public int damageToBase;
+    [Tooltip("Skill points lost when this model reaches HQ.")]
+    [FormerlySerializedAs("damageToBase")] public int skillPointsLostOnHit;
+    [Tooltip("AI pressure added when this model reaches HQ.")]
     public int pressurePerHit;
     [Tooltip("0 = full knockback, 0.5 = pushed half as far, 1 = can't be knocked back.")]
     [Range(0f, 1f)] public float knockbackResistance = 0f;

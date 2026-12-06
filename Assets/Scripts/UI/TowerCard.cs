@@ -7,12 +7,11 @@ using UnityEngine.UI;
 public class TowerCard : MonoBehaviour, IPointerClickHandler, IBeginDragHandler, IDragHandler, IEndDragHandler
 {
     public Image background;
-    [Tooltip("Optional strip/border tinted with the tower faction's colour.")]
-    public Image accent;
-    public Image icon;
+    public IconSlot icon;
+    [Tooltip("Optional hex behind the icon, tinted with the tower's colour.")]
+    public Image iconBackground;
     public TextMeshProUGUI nameText;
     public TextMeshProUGUI costText;
-    public TextMeshProUGUI nextCostText;
     public TextMeshProUGUI hotkeyText;
     public CanvasGroup group;
     public TooltipTrigger tooltip;
@@ -30,7 +29,7 @@ public class TowerCard : MonoBehaviour, IPointerClickHandler, IBeginDragHandler,
         normalColor = background.color;
         Tower = tower;
         hotkeyText.text = hotkey <= 9 ? hotkey.ToString() : "";
-        if (accent != null) accent.color = tower.color;
+
         if (tooltip != null) tooltip.Provider = () => (Tower.GetTier(CurrentTier).name, TooltipBody(), (Color?)Tower.color);
         ShowTier();
     }
@@ -39,8 +38,8 @@ public class TowerCard : MonoBehaviour, IPointerClickHandler, IBeginDragHandler,
     {
         shownTier = CurrentTier;
         TowerTier tier = Tower.GetTier(shownTier);
-        icon.sprite = tier.icon;
-        icon.enabled = tier.icon != null;
+        icon.Show(tier.icon, tier.name, Color.white);
+        if (iconBackground != null) iconBackground.color = Tower.color;
         nameText.text = tier.name;
     }
 
@@ -62,11 +61,10 @@ public class TowerCard : MonoBehaviour, IPointerClickHandler, IBeginDragHandler,
 
         costText.text = cost.ToString();
         costText.color = afford ? t.skillPoints : t.danger;
-        nextCostText.text = next != cost ? string.Format(GameStrings.Current.nextCostFormat, next) : "";
         group.alpha = afford ? 1f : 0.55f;
 
         bool active = placer.IsPlacing && placer.Pending == Tower;
-        background.color = active ? Color.Lerp(normalColor, t.info, 0.45f) : normalColor;
+        background.color = active ? t.skillPoints : normalColor;
     }
 
     public void StartClickPlacement()

@@ -6,4 +6,9 @@ public class GameStats
     public int skillPointsEarned;
     public int skillPointsSpent;
     public int wavesCleared;
+
+    public int breaches;
+    public int skillPointsLostToBreaches;
+    public int perksLost;
+    public int branchesLocked;
 }
