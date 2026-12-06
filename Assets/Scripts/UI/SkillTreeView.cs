@@ -1,62 +1,164 @@
 using System.Collections.Generic;
-using TMPro;
 using UnityEngine;
-using UnityEngine.UI;
+using UnityEngine.UI.Extensions;
 
 public class SkillTreeView : MonoBehaviour
 {
-    public PerkButton buttonPrefab;
-    public Transform columnsParent;
-    [Tooltip("Optional TMP label prefab shown at the top of each column.")]
-    public TextMeshProUGUI headerPrefab;
+    [Header("References")]
+    public RectTransform lanesParent;
+    public SkillLane laneTemplate;
+    public SkillNode nodeTemplate;
+    [Tooltip("UILineRenderer with Relative Size OFF, Raycast Target OFF, anchor/pivot (0, 0.5) at (0, 0).")]
+    public UILineRenderer linkTemplate;
+    public SkillDetailPanel detail;
 
-    private readonly Dictionary<TowerDefinition, TextMeshProUGUI> headers = new();
+    [Header("Layout")]
+    public float laneHeight = 160f;
+    public float laneGap = 12f;
+    public float firstColumnX = 64f;
+    public float columnWidth = 128f;
 
-    void Start()
+    private class Link
     {
-        foreach (TowerDefinition tower in PerkManager.Instance.Branches)
+        public TowerDefinition tower;
+        public PerkDefinition from, to;
+        public UILineRenderer line;
+    }
+
+    private readonly List<SkillLane> lanes = new();
+    private readonly List<SkillNode> nodes = new();
+    private readonly List<Link> links = new();
+    private readonly HashSet<PerkDefinition> atRisk = new();
+
+    private GameController gc;
+    private PerkManager pm;
+    private SkillNode selected;
+    private bool dirty = true;
+
+    private void Start()
+    {
+        gc = GameController.Instance;
+        pm = PerkManager.Instance;
+        laneTemplate.gameObject.SetActive(false);
+        nodeTemplate.gameObject.SetActive(false);
+        linkTemplate.gameObject.SetActive(false);
+
+        foreach (TowerDefinition tower in pm.Branches)
+            if (tower != null && tower.perks.Length > 0) BuildLane(tower);
+
+        if (nodes.Count > 0) Select(nodes[0]);
+        pm.StateChanged += MarkDirty;
+        pm.BranchLocked += OnBranchLocked;
+        gc.PressureAdded += OnPressure;
+        gc.PressureReset += MarkDirty;
+    }
+
+    private void OnDestroy()
+    {
+        if (pm != null)
         {
-            if (tower == null || tower.perks.Length == 0) continue;
+            pm.StateChanged -= MarkDirty;
+            pm.BranchLocked -= OnBranchLocked;
+        }
+        if (gc != null)
+        {
+            gc.PressureAdded -= OnPressure;
+            gc.PressureReset -= MarkDirty;
+        }
+    }
 
-            // One column per tower faction
-            GameObject column = new GameObject(tower.displayName + "Column", typeof(RectTransform), typeof(VerticalLayoutGroup));
-            column.transform.SetParent(columnsParent, false);
+    private void MarkDirty() => dirty = true;
+    private void OnPressure(float _) => dirty = true;
+    private void OnBranchLocked(TowerDefinition _) => dirty = true;
 
-            VerticalLayoutGroup layout = column.GetComponent<VerticalLayoutGroup>();
-            layout.spacing = 10;
-            layout.childAlignment = TextAnchor.UpperCenter;
-            layout.childControlWidth = false;
-            layout.childControlHeight = false;
-            layout.childForceExpandWidth = false;
-            layout.childForceExpandHeight = false;
+    private void LateUpdate()
+    {
+        if (!dirty) return;
+        dirty = false;
+        Refresh();
+    }
 
-            if (headerPrefab != null)
-            {
-                TextMeshProUGUI header = Instantiate(headerPrefab, column.transform);
-                header.text = tower.displayName;
-                header.color = tower.color;
-                headers[tower] = header;
-            }
+    private void BuildLane(TowerDefinition tower)
+    {
+        SkillLane lane = Instantiate(laneTemplate, lanesParent);
+        lane.gameObject.SetActive(true);
+        lane.Setup(tower);
+        lane.Rect.sizeDelta = new Vector2(lane.Rect.sizeDelta.x, laneHeight);
+        lane.Rect.anchoredPosition = new Vector2(0f, -lanes.Count * (laneHeight + laneGap));
+        lanes.Add(lane);
 
-            // One button per perk, first perk at the top
-            for (int i = 0; i < tower.perks.Length; i++)
-            {
-                Instantiate(buttonPrefab, column.transform).Setup(tower, i);
-            }
+        List<(int index, Vector2 pos)> placed = new();
+        PerkDefinition prevPerk = null;
+        Vector2? prevPos = null;
+        for (int i = 0; i < tower.perks.Length; i++)
+        {
+            PerkDefinition perk = tower.perks[i];
+            if (perk == null) continue;
+
+            Vector2 pos = new Vector2(firstColumnX + placed.Count * columnWidth, 0f);
+            placed.Add((i, pos));
+            if (prevPerk != null && prevPos.HasValue)
+                AddLink(lane, tower, prevPerk, perk, prevPos.Value, pos);
+
+            prevPerk = perk;
+            prevPos = pos;
         }
 
-        PerkManager.Instance.BranchLocked += OnBranchLocked;
+        foreach (var (index, pos) in placed)
+        {
+            SkillNode node = Instantiate(nodeTemplate, lane.nodesRoot);
+            node.gameObject.SetActive(true);
+            node.Setup(this, tower, index);
+            node.Rect.anchorMin = node.Rect.anchorMax = new Vector2(0f, 0.5f);
+            node.Rect.anchoredPosition = pos;
+            nodes.Add(node);
+        }
     }
 
-    void OnDestroy()
+    private void AddLink(SkillLane lane, TowerDefinition tower, PerkDefinition from, PerkDefinition to, Vector2 a, Vector2 b)
     {
-        if (PerkManager.Instance != null) PerkManager.Instance.BranchLocked -= OnBranchLocked;
+        UILineRenderer line = Instantiate(linkTemplate, lane.nodesRoot);
+        line.gameObject.SetActive(true);
+        float midX = (a.x + b.x) * 0.5f;
+        line.Points = Mathf.Approximately(a.y, b.y)
+            ? new[] { a, b }
+            : new[] { a, new Vector2(midX, a.y), new Vector2(midX, b.y), b };
+
+        links.Add(new Link { tower = tower, from = from, to = to, line = line });
     }
 
-    private void OnBranchLocked(TowerDefinition tower)
+    public void Select(SkillNode node)
     {
-        if (!headers.TryGetValue(tower, out TextMeshProUGUI header)) return;
-        header.text = $"{tower.displayName}  <size=70%>{GameStrings.Current.branchLockedTag}</size>";
-        header.color = UITheme.Current.textMuted;
+        selected = node;
+        MarkDirty();
+    }
+
+    public void Buy(SkillNode node)
+    {
+        Select(node);
+        if (pm.TryBuy(node.Tower, node.Index)) node.PlayBought();
+    }
+
+    private void Refresh()
+    {
+        UITheme t = UITheme.Current;
+        PressureStage next = gc.NextStage;
+
+        atRisk.Clear();
+        if (next != null) atRisk.UnionWith(pm.PreviewLosses(next.perksLost));
+        TowerDefinition lockNext = next != null && next.locksBranch ? pm.NextBranchToLock : null;
+
+        foreach (SkillLane lane in lanes) lane.Refresh(lane.Tower == lockNext);
+        foreach (SkillNode node in nodes) node.Refresh(node == selected, atRisk.Contains(node.Perk));
+
+        foreach (Link link in links)
+        {
+            bool from = pm.IsOwned(link.from), to = pm.IsOwned(link.to);
+            link.line.color = from && to ? link.tower.color
+                            : from && !pm.IsLocked(link.tower) ? Color.Lerp(t.panelBorder, link.tower.color, 0.5f)
+                            : t.panelBorder;
+        }
+
+        if (selected != null) detail.Show(this, selected, atRisk.Contains(selected.Perk));
     }
 }
