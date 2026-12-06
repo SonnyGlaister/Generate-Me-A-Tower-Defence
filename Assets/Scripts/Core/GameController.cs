@@ -193,21 +193,6 @@ public class GameController : MonoBehaviour
         AddPressure(definition.pressurePerHit);
     }
 
-    // General damage to the base (i.e. explosions, aoe)
-    public void DamageToBase(EnemyDefinition definition, int damageVal)
-    {
-        if (IsGameOver) return;
-        BaseHealth = Mathf.Max(BaseHealth - damageVal, 0);
-        BaseHealthChanged?.Invoke(BaseHealth, MaxBaseHealth);
-        BaseHit?.Invoke(definition, definition.damageToBase);
-
-        FactionDefinition f = definition.faction;
-        if (f != null) totalHits[f] = GetTotalHits(f) + 1;
-        AddPressure(definition.pressurePerHit);
-
-        if (BaseHealth <= 0) EndGame(false);
-    }
-
     // Messages
     public void ShowMessage(string message, MessageType type = MessageType.Info) =>
         MessageRequested?.Invoke(message, type);
