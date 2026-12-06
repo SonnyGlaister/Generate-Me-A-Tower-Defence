@@ -204,7 +204,7 @@ public class EnemyController : MonoBehaviour
     }
 
     // Lift Function (Magic Faction)
-    public void LiftEnemy(float height, float duration, float cooldown)
+    public void LiftEnemy(float height, float duration, float cooldown, float ChanceToKILL)
     {
         if (!CanBeLifted)
             return;
@@ -212,9 +212,9 @@ public class EnemyController : MonoBehaviour
         isLifted = true;
         nextLiftTime = Time.time + cooldown;
 
-        float spaceChance = 0.01f; // 1%
+       
 
-        if (Random.value < spaceChance)
+        if (Random.value < ChanceToKILL)
         {
             SendToSpace();
             return;

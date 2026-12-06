@@ -36,6 +36,8 @@ MonoBehaviour:
       timer: 0
       spawnAmount: 0
       liftTimer: 10
+      liftCooldown: 0
+      chancetoKILL: 0
   - name: Staff
     icon: {fileID: 21300000, guid: e4ed59d553abc464f849475199affa7d, type: 3}
     description: 
@@ -54,6 +56,8 @@ MonoBehaviour:
       timer: 0
       spawnAmount: 0
       liftTimer: 6
+      liftCooldown: 0
+      chancetoKILL: 0.01
   - name: Crystal Ball
     icon: {fileID: 21300000, guid: e4ed59d553abc464f849475199affa7d, type: 3}
     description: 
@@ -72,13 +76,15 @@ MonoBehaviour:
       timer: 0
       spawnAmount: 0
       liftTimer: 6
+      liftCooldown: 0
+      chancetoKILL: 0
   perks:
-  - {fileID: 11400000, guid: 95807dcff45d0411e8e94476c2b7a7ae, type: 2}
-  - {fileID: 11400000, guid: c33925fd018b802409179811eaa02e1c, type: 2}
-  - {fileID: 11400000, guid: b3dc12d8f51defe4e8e133ce2837c856, type: 2}
-  - {fileID: 11400000, guid: 28a19ea04d6de4af7a37fd73f1830e65, type: 2}
-  - {fileID: 11400000, guid: 8dcde459286b14d1c9203129e0502a0d, type: 2}
-  - {fileID: 11400000, guid: 17e433d2ff9684d249bc8482226447ff, type: 2}
+  - {fileID: 11400000, guid: d3997d854d018c04a8fb4dd66e671ddf, type: 2}
+  - {fileID: 11400000, guid: a88008edc58180947855feab112534d1, type: 2}
+  - {fileID: 11400000, guid: 13afd68a20d52b644922d6f6e8dc77d0, type: 2}
+  - {fileID: 11400000, guid: 3783ea15074ffaa478131b0c554d1ae1, type: 2}
+  - {fileID: 11400000, guid: cc4f0588347a974449ddf6cd6029474f, type: 2}
+  - {fileID: 11400000, guid: afc46dec5efd1b549bc8735459d8fc8b, type: 2}
   startCost: 5
   flatPriceCount: 2
   costGrowth: 2

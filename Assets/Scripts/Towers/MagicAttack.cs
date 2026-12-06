@@ -1,9 +1,7 @@
 using DG.Tweening;
 using System.Collections;
 using System.Collections.Generic;
-using System.Collections.Generic;
 using Unity.VisualScripting.Antlr3.Runtime.Misc;
-using UnityEngine;
 using UnityEngine;
 using Unity.Mathematics;
 
@@ -19,7 +17,7 @@ public class MagicAttack : TowerAttack
         if (target == null)
             return false;
 
-        target.LiftEnemy(3f, Stats.liftTimer, Stats.liftCooldown);
+        target.LiftEnemy(3f, Stats.liftTimer, Stats.liftCooldown, Stats.chancetoKILL);
 
         return true;
     }   

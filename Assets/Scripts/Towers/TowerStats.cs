@@ -30,6 +30,7 @@ public class TowerStats
     [Header("Magic (Lift)")]
     public float liftTimer;
     public float liftCooldown;
+    public float chancetoKILL;
 
 
     public TowerStats Copy() => (TowerStats)MemberwiseClone();
