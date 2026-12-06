@@ -5,28 +5,36 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-// Before/between waves
+// Start button, incoming factions, and countdown
 public class NextWaveCard : MonoBehaviour
 {
     public CanvasGroup group;
     public TextMeshProUGUI titleText;
     public TextMeshProUGUI timerText;
-    [Tooltip("Image Type = Filled, Fill Method = Horizontal. Drains as the setup time runs out.")]
+    [Tooltip("Stretched Image whose right anchor drains as setup time runs out.")]
     public RectTransform timerFill;
     public Transform pillParent;
     public FactionPill pillTemplate;
     [Tooltip("Only shown before the first wave.")]
     public Button startButton;
     public TextMeshProUGUI startLabel;
+    public float fadeTime = 0.2f;
+    public float dropDistance = 16f;
 
     private GameController gc;
     private readonly List<FactionPill> pills = new();
     private readonly List<(EnemyDefinition def, int count)> composition = new();
     private bool visible = true;
+    private RectTransform card;
+    private Vector2 restPosition;
 
     private void Start()
     {
         gc = GameController.Instance;
+        card = (RectTransform)transform;
+        restPosition = card.anchoredPosition;
+        pillTemplate.gameObject.SetActive(false);
+        titleText.text = GameStrings.Current.nextWaveTitle;
         startLabel.text = GameStrings.Current.startButton;
         startButton.onClick.AddListener(() => gc.StartGame());
         gc.SetupStarted += OnSetupStarted;
@@ -38,7 +46,6 @@ public class NextWaveCard : MonoBehaviour
         if (gc != null) gc.SetupStarted -= OnSetupStarted;
     }
 
-    // A new wave is coming: refresh the tiles and give the card a little pop
     private void OnSetupStarted(int wave)
     {
         Rebuild();
@@ -55,17 +62,13 @@ public class NextWaveCard : MonoBehaviour
 
         startButton.gameObject.SetActive(preStart);
 
-        int waveNo = Mathf.Min(gc.currentWave + 1, gc.TotalWaves);
-        titleText.text = string.Format(GameStrings.Current.waveFormat, waveNo, gc.TotalWaves);
-
         float remaining = Mathf.Max(0f, gc.spawner.SetupTimeRemaining);
         float duration = gc.spawner.SetupDuration;
-        timerText.text = preStart ? "" : $"{Mathf.CeilToInt(remaining)}s";
+        timerText.text = preStart ? "" : $"{Mathf.CeilToInt(remaining)}S";
         float k = preStart ? 1f : (duration > 0f ? Mathf.Clamp01(remaining / duration) : 0f);
         timerFill.anchorMax = new Vector2(k, 1f);
     }
 
-    // One tile per AI company, biggest first
     private void Rebuild()
     {
         gc.spawner.GetComposition(composition);
@@ -90,9 +93,15 @@ public class NextWaveCard : MonoBehaviour
     {
         if (v == visible) return;
         visible = v;
-        group.DOKill();
         group.interactable = v;
         group.blocksRaycasts = v;
-        group.DOFade(v ? 1f : 0f, 0.2f).SetUpdate(true);
+
+        group.DOKill();
+        group.DOFade(v ? 1f : 0f, fadeTime).SetUpdate(true);
+
+        Vector2 raised = restPosition + Vector2.up * dropDistance;
+        card.DOKill();
+        if (v) card.anchoredPosition = raised;
+        card.DOAnchorPos(v ? restPosition : raised, fadeTime).SetUpdate(true);
     }
 }

@@ -15,6 +15,8 @@ public class PressureMeter : MonoBehaviour
     [Tooltip("Optional: shows 'AI Pressure'.")]
     public TextMeshProUGUI label;
     public TextMeshProUGUI statusText;
+    [Tooltip("Optional: STAGE 1/3.")]
+    public TextMeshProUGUI stageText;
     [Tooltip("Optional: pulses when the next stage is close.")]
     public Image warningIcon;
     public TooltipTrigger tooltip;
@@ -81,6 +83,10 @@ public class PressureMeter : MonoBehaviour
 
         statusText.text = risk;
         statusText.color = close ? t.warning : t.textMuted;
+
+        if (stageText != null) {
+            stageText.text = string.Format(GameStrings.Current.pressureStageFormat, Mathf.Min(gc.StageIndex + 1, gc.pressureStages.Length), gc.pressureStages.Length);
+        }
 
         if (warningIcon != null)
         {

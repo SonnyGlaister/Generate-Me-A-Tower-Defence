@@ -55,6 +55,25 @@ public class GameStrings : ScriptableObject
     public string takenSoFarFormat = "Skills taken so far: {0}";
     public string branchesLockedFormat = "Branches locked: {0}";
 
+    [Header("Skill tree")]
+    public string buyButton = "BUY";
+    public string buyBackButton = "BUY BACK";
+    public string perkOwnedLabel = "Owned";
+    public string perkAtRiskLabel = "Owned - the AI takes this next";
+    public string requiresFormat = "Requires {0}";
+    [Tooltip("Joins two possible requirements.")]
+    public string requiresOr = " or ";
+    public string branchLockNextTag = "LOCK NEXT";
+    [Tooltip("Short tag in the HUD's branch rows.")]
+    public string branchNextTag = "NEXT";
+    [Tooltip("{0} = current stage, {1} = number of stages")]
+    public string pressureStageFormat = "STAGE {0}/{1}";
+
+    [Header("HUD")]
+    public string nextWaveTitle = "NEXT WAVE";
+    [Tooltip("Added after the loss when an AI model reaches HQ, e.g. -3 BREACH.")]
+    public string breachTag = "BREACH";
+
     [Header("Towers")]
     public string buildTowersButton = "Build  [B]";
     public string hideTowersButton = "Hide  [B]";

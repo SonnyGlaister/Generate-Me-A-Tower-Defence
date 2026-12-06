@@ -10,22 +10,29 @@ public class TowerInfoPanel : MonoBehaviour
 {
     public RectTransform panel;
     public CanvasGroup group;
-    public Image icon;
+    public IconSlot icon;
+    [Tooltip("Optional hex behind the icon, tinted with the tower's colour.")]
+    public Image iconBackground;
     public TextMeshProUGUI nameText;
-    [Tooltip("e.g. 'Physical · Tier 2', in the faction colour.")]
     public TextMeshProUGUI tierText;
     public TextMeshProUGUI statsText;
     public TMP_Dropdown targetingDropdown;
     public Button sellButton;
     public TextMeshProUGUI sellLabel;
     public Button closeButton;
-    [Tooltip("Gap between the tower and the panel, in reference pixels.")]
+    [Tooltip("On: floats beside the tower. Off: stays where placed in the prefab.")]
+    public bool followTower = true;
+    [Tooltip("Assign HUD/Playfield so the card stays inside the frame window.")]
+    public RectTransform bounds;
     public float screenGap = 70f;
+    public float fadeTime = 0.12f;
     public float sellConfirmSeconds = 2f;
 
     private TowerController tower;
     private Camera cam;
     private float confirmUntil;
+    private bool shown = true;
+    private readonly Vector3[] corners = new Vector3[4];
 
     private void Start()
     {
@@ -40,6 +47,7 @@ public class TowerInfoPanel : MonoBehaviour
 
         sellButton.onClick.AddListener(OnSellClicked);
         closeButton.onClick.AddListener(() => TowerSelection.Instance.Deselect());
+        group.alpha = 0f;
         SetVisible(false);
     }
 
@@ -54,7 +62,7 @@ public class TowerInfoPanel : MonoBehaviour
             return;
         }
         Refresh();
-        Position();
+        if (followTower) Position();
     }
 
     private void Bind(TowerController t)
@@ -67,21 +75,22 @@ public class TowerInfoPanel : MonoBehaviour
 
         targetingDropdown.SetValueWithoutNotify((int)t.targetMode);
         panel.DOKill(true);
-        panel.DOPunchScale(Vector3.one * 0.06f, 0.18f, 1, 0f).SetUpdate(true);
+        panel.DOPunchScale(Vector3.one * 0.04f, 0.18f, 1, 0f).SetUpdate(true);
     }
 
     private void Refresh()
     {
         GameStrings s = GameStrings.Current;
         TowerTier data = tower.TierData;
+        Color color = tower.Definition.color;
 
-        icon.sprite = data.icon;
-        icon.enabled = data.icon != null;
+        icon.Show(data.icon, data.name, Color.white);
+        if (iconBackground != null) iconBackground.color = color;
         nameText.text = data.name;
         if (tierText != null)
         {
             tierText.text = $"{tower.Definition.displayName}  ·  {string.Format(s.tierFormat, tower.Tier)}";
-            tierText.color = tower.Definition.color;
+            tierText.color = color;
         }
         statsText.text = tower.StatsText();
 
@@ -105,20 +114,32 @@ public class TowerInfoPanel : MonoBehaviour
         Vector3 screen = cam.WorldToScreenPoint(tower.transform.position);
         if (screen.z < 0f) return;
 
+        Rect area = new Rect(0f, 0f, Screen.width, Screen.height);
+        if (bounds != null)
+        {
+            bounds.GetWorldCorners(corners);
+            area = Rect.MinMaxRect(corners[0].x, corners[0].y, corners[2].x, corners[2].y);
+        }
+
         float scale = panel.lossyScale.x;
         Vector2 size = panel.rect.size * scale;
         float gap = screenGap * scale;
 
-        float x = screen.x + gap;
-        if (x + size.x > Screen.width) x = screen.x - gap - size.x;
-        float y = Mathf.Clamp(screen.y, size.y / 2f, Screen.height - size.y / 2f);
-        panel.position = new Vector2(x, y);
+        float left = screen.x + gap;
+        if (left + size.x > area.xMax) left = screen.x - gap - size.x;
+        left = Mathf.Clamp(left, area.xMin, Mathf.Max(area.xMin, area.xMax - size.x));
+        float bottom = Mathf.Clamp(screen.y - size.y * 0.5f, area.yMin, Mathf.Max(area.yMin, area.yMax - size.y));
+
+        panel.position = new Vector3(left + size.x * panel.pivot.x, bottom + size.y * panel.pivot.y, panel.position.z);
     }
 
     private void SetVisible(bool v)
     {
-        group.alpha = v ? 1f : 0f;
+        if (v == shown) return;
+        shown = v;
         group.blocksRaycasts = v;
         group.interactable = v;
+        group.DOKill();
+        group.DOFade(v ? 1f : 0f, fadeTime).SetUpdate(true);
     }
 }

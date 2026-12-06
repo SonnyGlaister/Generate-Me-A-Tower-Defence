@@ -85,13 +85,6 @@
       },
       "url": "https://packages.unity.com"
     },
-    "com.unity.ide.vscode": {
-      "version": "1.2.5",
-      "depth": 0,
-      "source": "registry",
-      "dependencies": {},
-      "url": "https://packages.unity.com"
-    },
     "com.unity.mathematics": {
       "version": "1.2.6",
       "depth": 0,
@@ -222,6 +215,13 @@
         "com.unity.modules.ui": "1.0.0",
         "com.unity.modules.imgui": "1.0.0"
       }
+    },
+    "com.unity.uiextensions": {
+      "version": "https://github.com/Unity-UI-Extensions/com.unity.uiextensions.git#v2.3.2",
+      "depth": 0,
+      "source": "git",
+      "dependencies": {},
+      "hash": "855607ab678bb88178d2eea69032fe57a74270c8"
     },
     "com.unity.visualscripting": {
       "version": "1.8.0",

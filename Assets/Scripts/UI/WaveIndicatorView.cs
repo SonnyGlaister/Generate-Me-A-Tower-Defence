@@ -5,6 +5,7 @@ using UnityEngine.UI;
 public class WaveIndicatorView : MonoBehaviour
 {
     public RectTransform pill;
+    [Tooltip("Optional: tinted pink on the final wave.")]
     public Image pillBackground;
     public TextMeshProUGUI waveText;
     public Image progressFill;
@@ -16,7 +17,7 @@ public class WaveIndicatorView : MonoBehaviour
     private void Start()
     {
         gc = GameController.Instance;
-        normalBackground = pillBackground.color;
+        if (pillBackground != null) normalBackground = pillBackground.color;
         gc.WaveStarted += OnWaveStarted;
         gc.SetupStarted += OnSetupStarted;
         Refresh();
@@ -56,10 +57,13 @@ public class WaveIndicatorView : MonoBehaviour
     private void Refresh()
     {
         GameStrings s = GameStrings.Current;
+        UITheme t = UITheme.Current;
+        bool final = gc.IsFinalWave && gc.TotalWaves > 1;
         int n = Mathf.Min(gc.currentWave + 1, gc.TotalWaves);
-        waveText.text = gc.IsFinalWave && gc.TotalWaves > 1 ? s.finalWave : string.Format(s.waveFormat, n, gc.TotalWaves);
-        pillBackground.color = gc.IsFinalWave && gc.TotalWaves > 1
-            ? Color.Lerp(normalBackground, UITheme.Current.danger, 0.55f)
-            : normalBackground;
+
+        waveText.text = final ? s.finalWave : string.Format(s.waveFormat, n, gc.TotalWaves);
+        waveText.color = final ? t.danger : t.textPrimary;
+        if (pillBackground != null)
+            pillBackground.color = final ? Color.Lerp(normalBackground, t.danger, 0.55f) : normalBackground;
     }
 }
