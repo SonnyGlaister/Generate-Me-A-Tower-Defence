@@ -136,6 +136,7 @@ public class EnemySpawner : MonoBehaviour
         EnemyController enemy = Instantiate(enemyPrefab, transform.position, Quaternion.identity);
         SpawnedThisWave++;
         enemy.Init(e);
+        // enemy.MultiplyHealth(GetEnemyHealthMultiplier(waveNum));
         enemy.SetTargetDestination(baseTarget.transform.position);
     }
 
@@ -144,11 +145,22 @@ public class EnemySpawner : MonoBehaviour
         return 55f * Mathf.Pow(1f + 0.15f, waveNumber);
     }
 
+    private float GetEnemyHealthMultiplier(float waveNumber)
+    {
+        if (waveNumber < 5)
+        {
+            return 1f;
+        }
+        float wavesSinceBonusHealthStart = waveNumber - 5;
+
+        return 1f + (0.15f * wavesSinceBonusHealthStart * wavesSinceBonusHealthStart);
+    }
+
     private float GetEnemyDifficultyCost(EnemyDefinition enemy)
     {
         float speedCost = enemy.speed * 1.0f;
         float healthCost = enemy.maxHealth * 3.0f;
-        float damageCost = enemy.damageToBase *1.0f;
+        float damageCost = enemy.damageToBase * 1.0f;
         return speedCost + healthCost + damageCost;
     }
 

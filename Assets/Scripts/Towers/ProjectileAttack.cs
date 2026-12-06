@@ -22,6 +22,7 @@ public class ProjectileAttack : TowerAttack
         {
             ProjectileController p = Instantiate(prefab, from, Quaternion.identity).GetComponent<ProjectileController>();
             Vector3 angleFromTarget = transform.position - target.transform.position;
+            angleFromTarget.y = 0f;
             quaternion targetRotation = Quaternion.LookRotation(angleFromTarget);
             transform.rotation = targetRotation;
             p.Launch(target.transform, Stats.damage, Stats.projectileSpeed, Stats.piercing, Stats.aoeRadius);

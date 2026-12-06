@@ -80,6 +80,11 @@ public class EnemyController : MonoBehaviour
         }
         Spawned?.Invoke(this);
     }
+    public void MultiplyHealth(float multiplier)
+    {
+        health = Mathf.Max(1, Mathf.RoundToInt(health * multiplier));
+        Debug.Log(multiplier);
+    }
 
     private void Update()
     {
