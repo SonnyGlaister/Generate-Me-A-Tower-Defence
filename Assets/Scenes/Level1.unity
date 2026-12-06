@@ -38,7 +38,7 @@ RenderSettings:
   m_ReflectionIntensity: 1
   m_CustomReflection: {fileID: 0}
   m_Sun: {fileID: 705507994}
-  m_IndirectSpecularColor: {r: 0.18028352, g: 0.22571363, b: 0.30692217, a: 1}
+  m_IndirectSpecularColor: {r: 0.18028378, g: 0.22571412, b: 0.30692285, a: 1}
   m_UseRadianceAmbientProbe: 0
 --- !u!157 &3
 LightmapSettings:
@@ -691,6 +691,10 @@ MonoBehaviour:
   - {fileID: 11400000, guid: e7293944b545044678faaf0b037079c7, type: 2}
   - {fileID: 11400000, guid: b8328e29a6038d04692a027b94f49ba7, type: 2}
   - {fileID: 11400000, guid: ee221d54f52c8a740ae206e4b6438cc0, type: 2}
+  - {fileID: 11400000, guid: 4160faa7c32c6ca448895f05ff8db337, type: 2}
+  - {fileID: 11400000, guid: 60cfab1ea5608f74c91dc63c6d1bb89b, type: 2}
+  - {fileID: 11400000, guid: 57d70d9d4fb11004598415e9aafd9e3f, type: 2}
+  - {fileID: 11400000, guid: f939ab006f7b8784497d4070bd8f39fc, type: 2}
 --- !u!4 &864900003
 Transform:
   m_ObjectHideFlags: 0
@@ -1658,12 +1662,16 @@ PrefabInstance:
       objectReference: {fileID: 847476228}
     - target: {fileID: 6838249194819605554, guid: 0498caf2df37c42ffbf87f1fc4f33a49, type: 3}
       propertyPath: towers.Array.size
-      value: 3
+      value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 6838249194819605554, guid: 0498caf2df37c42ffbf87f1fc4f33a49, type: 3}
       propertyPath: 'towers.Array.data[2]'
       value: 
       objectReference: {fileID: 11400000, guid: 10291138d2cf8fe46b9bc469d243fa5a, type: 2}
+    - target: {fileID: 6838249194819605554, guid: 0498caf2df37c42ffbf87f1fc4f33a49, type: 3}
+      propertyPath: 'towers.Array.data[3]'
+      value: 
+      objectReference: {fileID: 11400000, guid: f6ccb8ffcdf41424ebd1f9c800cae32f, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -2480,6 +2488,10 @@ PrefabInstance:
     - target: {fileID: 7476916343851521268, guid: 146b87020e70c4b9e96ca9833d05fabb, type: 3}
       propertyPath: m_AnchoredPosition.y
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7375451212544114060, guid: 146b87020e70c4b9e96ca9833d05fabb, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7540962097372585613, guid: 146b87020e70c4b9e96ca9833d05fabb, type: 3}
       propertyPath: m_AnchorMax.y

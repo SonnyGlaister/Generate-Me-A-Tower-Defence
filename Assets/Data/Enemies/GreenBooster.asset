@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 00652b7d86c314d1494b3d800b5abc7e, type: 3}
+  m_Name: GreenBooster
+  m_EditorClassIdentifier: 
+  displayName: Booster
+  faction: {fileID: 11400000, guid: fd40ca7ec4fede442bc9a51e8a93fbb5, type: 2}
+  maxHealth: 2
+  speed: 1.5
+  reward: 3
+  damageToBase: 1
+  pressurePerHit: 1
+  knockbackResistance: 0
+  scale: 1
+  useFactionColor: 1
+  customColor: {r: 0, g: 0, b: 0, a: 0}
+  modelPrefab: {fileID: 0}
+  tier: 1
+  tierLabel: 
+  icon: {fileID: 0}
+  specialAttributes:
+  - {fileID: 11400000, guid: 392a55b724947314893015eb079e1cc5, type: 2}
+  description: Boosts speed of enemies around it (stacks)
+  appearWave: 24
+  minGroupSize: 1
+  maxGroupSize: 2

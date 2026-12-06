@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9f03f9b5b7c3a4ecabecaecc12004479, type: 3}
+  m_Name: M3_SpaceLift+
+  m_EditorClassIdentifier: 
+  displayName: SpaceLift
+  cost: 15
+  description: increase chance to oneshot
+  image: {fileID: 21300000, guid: 00ddd424e19772344b76d2099df817b7, type: 3}
+  textBoxImage: {fileID: 21300000, guid: c477dd30a3b03004e96957f4914ae307, type: 3}
+  unlocksTier: 0
+  cooldownMultiplier: 1
+  rangeMultiplier: 1
+  bonus:
+    range: 0
+    cooldown: 0
+    damage: 0
+    aoeRadius: 0
+    projectiles: 0
+    piercing: 1
+    projectileSpeed: 0
+    knockback: 0
+    summonType: 0
+    timer: 0
+    spawnAmount: 0
+    liftTimer: 0
+    liftCooldown: 0
+    chancetoKILL: 0.01

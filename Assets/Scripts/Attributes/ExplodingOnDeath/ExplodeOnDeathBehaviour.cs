@@ -49,6 +49,16 @@ public class ExplodeOnDeathBehaviour : MonoBehaviour
 
     private void Explode()
     {
+        GameObject explosion = Instantiate(explosionEffect, enemy.transform.position, Quaternion.identity);
+
+        ParticleSystem particleSystem = explosion.GetComponent<ParticleSystem>();
+
+        if (particleSystem != null)
+        {
+            var shape = particleSystem.shape;
+            shape.radius = radius;
+        }
+
         //Inflict damage in radius sphere
         Collider[] ObjectsInRadius = Physics.OverlapSphere(enemy.transform.position, radius);
 
@@ -74,10 +84,6 @@ public class ExplodeOnDeathBehaviour : MonoBehaviour
             }
 
         }
-
-        // Play animation (or project 3d mesh image) of explosion
-        
-        // Add Lighting to explosion
 
     }
 

@@ -1,0 +1,91 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9180bb82f897d4d459c32a66b2d1fc36, type: 3}
+  m_Name: Magic
+  m_EditorClassIdentifier: 
+  displayName: Magic
+  color: {r: 0, g: 1, b: 0.2185831, a: 1}
+  icon: {fileID: 21300000, guid: e4ed59d553abc464f849475199affa7d, type: 3}
+  description: Lifts enemies up and keeps them in place for some time
+  prefab: {fileID: 4081280766730744292, guid: 7577711632443634986edd5b03338f14, type: 3}
+  tiers:
+  - name: Wand
+    icon: {fileID: 21300000, guid: e4ed59d553abc464f849475199affa7d, type: 3}
+    description: 
+    model: {fileID: 106136567875253756, guid: 4c96709fbf3eb27448b3ed766914b3f6, type: 3}
+    spawnPrefab: {fileID: 0}
+    stats:
+      range: 5
+      cooldown: 1
+      damage: 1
+      aoeRadius: 0
+      projectiles: 0
+      piercing: 0
+      projectileSpeed: 0
+      knockback: 0
+      summonType: 0
+      timer: 0
+      spawnAmount: 0
+      liftTimer: 10
+      liftCooldown: 0
+      chancetoKILL: 0
+  - name: Staff
+    icon: {fileID: 21300000, guid: e4ed59d553abc464f849475199affa7d, type: 3}
+    description: 
+    model: {fileID: 140373759696092074, guid: fba0947edac49d94d8e9d0be994945f9, type: 3}
+    spawnPrefab: {fileID: 0}
+    stats:
+      range: 0
+      cooldown: 0
+      damage: 0
+      aoeRadius: 0
+      projectiles: 1
+      piercing: 0
+      projectileSpeed: 0
+      knockback: 0
+      summonType: 0
+      timer: 0
+      spawnAmount: 0
+      liftTimer: 6
+      liftCooldown: 0
+      chancetoKILL: 0.01
+  - name: Crystal Ball
+    icon: {fileID: 21300000, guid: e4ed59d553abc464f849475199affa7d, type: 3}
+    description: 
+    model: {fileID: 5331734715250598970, guid: 5760cb1ff0f1ef84787a4806af55e51f, type: 3}
+    spawnPrefab: {fileID: 0}
+    stats:
+      range: 6
+      cooldown: 0.8
+      damage: 3
+      aoeRadius: 0
+      projectiles: 0
+      piercing: 0
+      projectileSpeed: 0
+      knockback: 0
+      summonType: 0
+      timer: 0
+      spawnAmount: 0
+      liftTimer: 6
+      liftCooldown: 0
+      chancetoKILL: 0
+  perks:
+  - {fileID: 11400000, guid: d3997d854d018c04a8fb4dd66e671ddf, type: 2}
+  - {fileID: 11400000, guid: a88008edc58180947855feab112534d1, type: 2}
+  - {fileID: 11400000, guid: 13afd68a20d52b644922d6f6e8dc77d0, type: 2}
+  - {fileID: 11400000, guid: 3783ea15074ffaa478131b0c554d1ae1, type: 2}
+  - {fileID: 11400000, guid: cc4f0588347a974449ddf6cd6029474f, type: 2}
+  - {fileID: 11400000, guid: afc46dec5efd1b549bc8735459d8fc8b, type: 2}
+  startCost: 5
+  flatPriceCount: 2
+  costGrowth: 2
+  sellRefund: 0.7

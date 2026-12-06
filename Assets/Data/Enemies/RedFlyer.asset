@@ -10,15 +10,16 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 00652b7d86c314d1494b3d800b5abc7e, type: 3}
-  m_Name: GreenFlyer
+  m_Name: RedFlyer
   m_EditorClassIdentifier: 
   displayName: Flyer
-  faction: {fileID: 11400000, guid: fd40ca7ec4fede442bc9a51e8a93fbb5, type: 2}
+  faction: {fileID: 11400000, guid: 9acb1286769f641cc9ee05eccd5086e1, type: 2}
   maxHealth: 2
   speed: 2
   reward: 3
   damageToBase: 2
   pressurePerHit: 2
+  knockbackResistance: 0
   scale: 0.8
   useFactionColor: 1
   customColor: {r: 0, g: 0, b: 0, a: 0}
@@ -29,3 +30,6 @@ MonoBehaviour:
   specialAttributes:
   - {fileID: 11400000, guid: 41a3d31866f5f7b49bff15eef49bc951, type: 2}
   description: 
+  appearWave: 18
+  minGroupSize: 3
+  maxGroupSize: 10
