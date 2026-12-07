@@ -2,7 +2,7 @@ using System.Buffers;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-public class AuraTrigger : MonoBehaviour
+public class SpeedAuraTrigger : MonoBehaviour
 {
     public SpeedAuraBehaviour enemy;
 

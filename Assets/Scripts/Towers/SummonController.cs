@@ -53,6 +53,10 @@ public class SummonController : MonoBehaviour
         //Explosion effect
 
         GameObject exp = Instantiate(explosion,gameObject.transform.position,Quaternion.identity);
+        ExplosionEffect ee = exp.GetComponent<ExplosionEffect>();
+        ee.maxSize = aoeRadius;
+        ee.duration = 0.3f;
+        ee.Explode();
 
         foreach (EnemyController e in EnemyController.InRadius(transform.position, aoeRadius)) e.TakeDamage(damage);
         Destroy(gameObject);

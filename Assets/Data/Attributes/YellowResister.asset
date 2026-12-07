@@ -1,0 +1,17 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cd6477584e8ade141b0c3b28aa27ac9d, type: 3}
+  m_Name: YellowResister
+  m_EditorClassIdentifier: 
+  radius: 2
+  resistanceMultiplier: 1.5
+  visibleAura: {fileID: 1745900946610760260, guid: 1b8ec8bb0a4fb13439f5c59050cc0e18, type: 3}

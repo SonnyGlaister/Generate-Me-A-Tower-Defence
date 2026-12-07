@@ -9,18 +9,28 @@ public class FlyingAttributeBehaviour : MonoBehaviour
 
     // agent controls enemy's next position
     private NavMeshAgent agent;
+    private EnemyController enemy;
     public bool flying = false;
+    private Vector3 increase;
 
     private void Awake()
     {
         // Get NavMeshAgent from current component of which this attribute is attached to.
         agent = GetComponent<NavMeshAgent>();
+
+        enemy = GetComponent<EnemyController>();
+
+        increase = new Vector3(0, height, 0);
     }
     private void OnEnable()
     {
         if (agent != null)
         {
             agent.updatePosition = false;
+        }
+        if (enemy != null)
+        {
+            enemy.Lifted += this.Ground;
         }
 
     }
@@ -31,11 +41,20 @@ public class FlyingAttributeBehaviour : MonoBehaviour
         {
             agent.updatePosition = true;
         }
+
+        if (enemy != null)
+        {
+            enemy.Lifted -= this.Ground;
+        }
     }
 
     private void Update()
     {
-        Vector3 increase = new Vector3(0, height, 0);
         transform.position = (agent.nextPosition + increase);
+    }
+
+    public void Ground(EnemyController enemy)
+    {
+        increase = Vector3.zero;
     }
 }
