@@ -17,13 +17,13 @@ MonoBehaviour:
   maxHealth: 3
   speed: 1.2
   reward: 0
-  damageToBase: 4
+  skillPointsLostOnHit: 4
   pressurePerHit: 4
   knockbackResistance: 0.5
   scale: 1.4
   useFactionColor: 1
   customColor: {r: 0, g: 0, b: 0, a: 0}
-  modelPrefab: {fileID: 0}
+  modelPrefab: {fileID: 7058522080898222475, guid: 14f3c7d60a1a4bf47a1a856c59625aba, type: 3}
   tier: 1
   tierLabel: 
   icon: {fileID: 0}

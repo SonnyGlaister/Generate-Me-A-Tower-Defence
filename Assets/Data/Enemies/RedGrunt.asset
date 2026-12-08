@@ -17,7 +17,7 @@ MonoBehaviour:
   maxHealth: 2
   speed: 2
   reward: 1
-  damageToBase: 1
+  skillPointsLostOnHit: 1
   pressurePerHit: 1
   knockbackResistance: 0
   scale: 1
