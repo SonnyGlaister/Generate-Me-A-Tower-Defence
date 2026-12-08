@@ -61,13 +61,13 @@ public class SpeedAuraBehaviour : MonoBehaviour
         {
             // Attach aura object at correct position
             GameObject enemyAura = Instantiate(visibleAura, enemy.transform.position, Quaternion.identity, enemy.transform);
-            // Should attach aura to botton of the enemy
+            // Should attach aura to bottom of the enemy
             enemyAura.transform.localPosition = new Vector3(0, enemy.transform.localScale.y * -0.5f, 0);
             // Sets the correct dynamic scale of the aura
             enemyAura.transform.localScale = new Vector3(radius*2f, visibleAura.transform.localScale.y, radius*2f);
 
             // Attach the trigger of the object to this script
-            enemyAura.GetComponent<AuraTrigger>().enemy = this;
+            enemyAura.GetComponent<SpeedAuraTrigger>().enemy = this;
         }
 
         

@@ -1,3 +1,4 @@
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class ProjectileController : MonoBehaviour
@@ -45,6 +46,15 @@ public class ProjectileController : MonoBehaviour
 
             Quaternion hitRotation = Quaternion.LookRotation(-hitDirection);
             GameObject effect = Instantiate(hitEffect, hitPosition, hitRotation);
+
+            ExplosionEffect ee = effect.GetComponent<ExplosionEffect>();
+            if (ee != null)
+            {
+                ee.maxSize = 0.2f;
+                ee.duration = 0.2f;
+                ee.Explode();
+            }
+           
 
             ParticleSystem particleEffect = effect.GetComponent<ParticleSystem>();
             particleEffect.Play();

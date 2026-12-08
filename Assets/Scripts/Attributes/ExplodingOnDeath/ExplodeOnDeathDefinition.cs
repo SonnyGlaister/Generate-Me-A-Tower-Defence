@@ -6,12 +6,12 @@ using System;
 
 [CreateAssetMenu(menuName = "Game/Enemy Attributes/Exploding On Death")]
 // Instance of Enemy Attribute
-public class ExplodingOnDeath : EnemyAttributeDefinition
+public class ExplodeOnDeathDefinition: EnemyAttributeDefinition
 {
     public int damage;
     public float radius;
     public bool friendlyFire;
-    public GameObject explosionEffect;
+    public GameObject explosion;
     public override void ApplyTo(EnemyController enemy)
     {
         // addComponent associated to the relevant behaviour to the applied enemy.
@@ -22,6 +22,6 @@ public class ExplodingOnDeath : EnemyAttributeDefinition
         behaviour.friendlyFire = friendlyFire;
         // When enemy reaches base, it inflicts explosion damage instead of 'reached base' damage
         enemy.SkillPointsLostOnHit = damage;
-        behaviour.explosionEffect = explosionEffect;
+        behaviour.explosion = explosion;
     }
 }

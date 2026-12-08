@@ -147,3 +147,4 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   lifetime: 3
+  hitEffect: {fileID: 1525631230691728286, guid: 269ba1ea7698afc4585a884ec6365dcb, type: 3}

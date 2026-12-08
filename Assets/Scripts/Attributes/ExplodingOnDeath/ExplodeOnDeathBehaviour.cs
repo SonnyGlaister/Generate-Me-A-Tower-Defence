@@ -8,7 +8,7 @@ public class ExplodeOnDeathBehaviour : MonoBehaviour
     public int damage = 2;
     public float radius = 3;
     public bool friendlyFire = false;
-    public GameObject explosionEffect;
+    public GameObject explosion;
 
     private bool hasExploded = false; 
     private EnemyController enemy;
@@ -49,8 +49,12 @@ public class ExplodeOnDeathBehaviour : MonoBehaviour
 
     private void Explode()
     {
-        GameObject explosion = Instantiate(explosionEffect, enemy.transform.position, Quaternion.identity);
 
+        GameObject explode = Instantiate(explosion, enemy.transform.position, Quaternion.identity);
+        ExplosionEffect ee = explode.GetComponent<ExplosionEffect>();
+        ee.maxSize = radius;
+        ee.duration = 0.5f;
+        ee.Explode();
         ParticleSystem particleSystem = explosion.GetComponent<ParticleSystem>();
 
         if (particleSystem != null)

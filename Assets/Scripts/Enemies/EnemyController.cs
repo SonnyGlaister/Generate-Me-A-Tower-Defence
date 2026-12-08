@@ -26,6 +26,8 @@ public class EnemyController : MonoBehaviour
     public bool IsKnockedBack => knockRemaining > 0f;
     public int SkillPointsLostOnHit { get; set; }
 
+    private float resistance = 1.0f;
+
     private Sequence liftSequence;
     private bool isLifted;
     private float nextLiftTime;
@@ -41,6 +43,9 @@ public class EnemyController : MonoBehaviour
 
     // Event trigger when enemy spawns
     public event System.Action<EnemyController> Spawned;
+
+    // Event trigger when enemy lifted
+    public event System.Action<EnemyController> Lifted; 
 
     // Knockback
     private Vector3[] route;
@@ -120,7 +125,7 @@ public class EnemyController : MonoBehaviour
     {
         if (!IsAlive || amount <= 0) return;
 
-        health -= amount;
+        health -= (int)(amount / resistance); //Added resistance multiplier
         if (RemainingHealth != null)
             RemainingHealth.fillAmount = Mathf.Clamp01((float)health / MaxHealth);
 
@@ -219,6 +224,7 @@ public class EnemyController : MonoBehaviour
 
         isLifted = true;
 
+        Lifted?.Invoke(this);
         if (Random.value < ChanceToKILL)
         {
             SendToSpace();
@@ -362,5 +368,14 @@ public class EnemyController : MonoBehaviour
     public void applySpeedBoost(float speedMultiplier)
     {
         agent.speed = agent.speed * speedMultiplier;
+    }
+
+    public void applyResistanceBoost(float resistanceMultiplier)
+    {
+        this.resistance = this.resistance * resistanceMultiplier;
+        if (this.resistance > 3.0f)
+        {
+            this.resistance = 3.0f;
+        }
     }
 }
