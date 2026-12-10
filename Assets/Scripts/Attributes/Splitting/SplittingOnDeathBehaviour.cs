@@ -41,8 +41,9 @@ public class SplittingOnDeathBehaviour : MonoBehaviour
         }
 
         split = true;
+
         // Require a method outside of this behaviour as the enemy is destroyed too quickly on death for the children to spawn with input delay.
-        GameController.Instance.SpawnSplitChildren(enemy, childEnemy, splitAmount, delayBetween);
+        GameController.Instance.spawner.SpawnSplitChildren(enemy, childEnemy, splitAmount, delayBetween);
     }
 
 }

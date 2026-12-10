@@ -10,24 +10,28 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 00652b7d86c314d1494b3d800b5abc7e, type: 3}
-  m_Name: GreenGrouper
+  m_Name: BlueFlyingExploder
   m_EditorClassIdentifier: 
-  displayName: Grouper
-  faction: {fileID: 11400000, guid: fd40ca7ec4fede442bc9a51e8a93fbb5, type: 2}
-  maxHealth: 3
-  speed: 2
-  reward: 1
-  damageToBase: 3
-  pressurePerHit: 1
+  displayName: Flying Exploder
+  faction: {fileID: 11400000, guid: 20d397e50f5a3f24bb75ac1984960296, type: 2}
+  maxHealth: 5
+  speed: 4
+  reward: 2
+  skillPointsLostOnHit: 2
+  pressurePerHit: 0
   knockbackResistance: 0
-  scale: 1
+  canBeInstaKilledByMagic: 0
+  scale: 0.8
   useFactionColor: 1
   customColor: {r: 0, g: 0, b: 0, a: 0}
   modelPrefab: {fileID: 0}
   tier: 1
   tierLabel: 
   icon: {fileID: 0}
-  description: 
-  appearWave: 5
-  minGroupSize: 3
-  maxGroupSize: 20
+  specialAttributes:
+  - {fileID: 11400000, guid: ca7e286b2a949a54bb575f74752d6535, type: 2}
+  - {fileID: 11400000, guid: 41a3d31866f5f7b49bff15eef49bc951, type: 2}
+  description: Flying exploding fast enemy
+  appearWave: 26
+  minGroupSize: 2
+  maxGroupSize: 6
