@@ -20,6 +20,8 @@ public class EnemyDefinition : ScriptableObject
     public int pressurePerHit;
     [Tooltip("0 = full knockback, 0.5 = pushed half as far, 1 = can't be knocked back.")]
     [Range(0f, 1f)] public float knockbackResistance = 0f;
+    [Tooltip("Define if Magic tower can lift enemy off of the screen")]
+    public bool canBeInstaKilledByMagic = false;
 
     [Header("Look")]
     public float scale;

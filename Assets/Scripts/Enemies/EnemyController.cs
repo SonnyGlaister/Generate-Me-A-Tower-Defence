@@ -225,7 +225,7 @@ public class EnemyController : MonoBehaviour
         isLifted = true;
 
         Lifted?.Invoke(this);
-        if (Random.value < ChanceToKILL)
+        if (Definition.canBeInstaKilledByMagic == true && Random.value < ChanceToKILL)
         {
             SendToSpace();
             return;

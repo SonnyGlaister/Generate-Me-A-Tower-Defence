@@ -10,17 +10,18 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 00652b7d86c314d1494b3d800b5abc7e, type: 3}
-  m_Name: YellowResister
+  m_Name: BlueExploder
   m_EditorClassIdentifier: 
-  displayName: Resistor
-  faction: {fileID: 11400000, guid: 09baa66b82ece4bc5bb7d10a019d97c4, type: 2}
-  maxHealth: 4
-  speed: 1.2
-  reward: 4
-  skillPointsLostOnHit: 4
-  pressurePerHit: 3
-  knockbackResistance: 0.11
-  scale: 1.1
+  displayName: Exploder
+  faction: {fileID: 11400000, guid: 20d397e50f5a3f24bb75ac1984960296, type: 2}
+  maxHealth: 6
+  speed: 5
+  reward: 2
+  skillPointsLostOnHit: 2
+  pressurePerHit: 0
+  knockbackResistance: 0
+  canBeInstaKilledByMagic: 1
+  scale: 0.8
   useFactionColor: 1
   customColor: {r: 0, g: 0, b: 0, a: 0}
   modelPrefab: {fileID: 0}
@@ -28,8 +29,8 @@ MonoBehaviour:
   tierLabel: 
   icon: {fileID: 0}
   specialAttributes:
-  - {fileID: 11400000, guid: 3501387292212c24b836963fc74e0cec, type: 2}
+  - {fileID: 11400000, guid: ca7e286b2a949a54bb575f74752d6535, type: 2}
   description: 
-  appearWave: 15
+  appearWave: 16
   minGroupSize: 1
-  maxGroupSize: 2
+  maxGroupSize: 4
