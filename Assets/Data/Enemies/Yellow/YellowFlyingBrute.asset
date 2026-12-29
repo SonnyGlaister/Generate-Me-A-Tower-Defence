@@ -10,17 +10,18 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 00652b7d86c314d1494b3d800b5abc7e, type: 3}
-  m_Name: YellowSplitter
+  m_Name: YellowFlyingBrute
   m_EditorClassIdentifier: 
-  displayName: Splitter
+  displayName: Flying Brute
   faction: {fileID: 11400000, guid: 09baa66b82ece4bc5bb7d10a019d97c4, type: 2}
-  maxHealth: 3
-  speed: 1.2
-  reward: 0
-  damageToBase: 4
-  pressurePerHit: 4
-  knockbackResistance: 0.5
-  scale: 1.4
+  maxHealth: 5
+  speed: 2
+  reward: 2
+  skillPointsLostOnHit: 2
+  pressurePerHit: 1
+  knockbackResistance: 0
+  canBeInstaKilledByMagic: 0
+  scale: 1
   useFactionColor: 1
   customColor: {r: 0, g: 0, b: 0, a: 0}
   modelPrefab: {fileID: 0}
@@ -28,8 +29,8 @@ MonoBehaviour:
   tierLabel: 
   icon: {fileID: 0}
   specialAttributes:
-  - {fileID: 11400000, guid: 49bc26af09166144797cdc127823bd43, type: 2}
-  description: 
+  - {fileID: 11400000, guid: 41a3d31866f5f7b49bff15eef49bc951, type: 2}
+  description: Flying Brute enemy
   appearWave: 20
-  minGroupSize: 1
+  minGroupSize: 2
   maxGroupSize: 8

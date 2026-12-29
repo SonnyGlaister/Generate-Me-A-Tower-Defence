@@ -10,16 +10,17 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 00652b7d86c314d1494b3d800b5abc7e, type: 3}
-  m_Name: BlueSpeeder
+  m_Name: YellowBrute
   m_EditorClassIdentifier: 
-  displayName: Speeder
-  faction: {fileID: 11400000, guid: 20d397e50f5a3f24bb75ac1984960296, type: 2}
-  maxHealth: 2
-  speed: 4
+  displayName: Brute
+  faction: {fileID: 11400000, guid: 09baa66b82ece4bc5bb7d10a019d97c4, type: 2}
+  maxHealth: 4
+  speed: 1.5
   reward: 1
-  damageToBase: 3
+  skillPointsLostOnHit: 2
   pressurePerHit: 1
-  knockbackResistance: 0
+  knockbackResistance: 0.4
+  canBeInstaKilledByMagic: 1
   scale: 1
   useFactionColor: 1
   customColor: {r: 1, g: 1, b: 1, a: 1}
@@ -29,6 +30,6 @@ MonoBehaviour:
   icon: {fileID: 0}
   specialAttributes: []
   description: 
-  appearWave: 10
+  appearWave: 2
   minGroupSize: 3
-  maxGroupSize: 20
+  maxGroupSize: 10

@@ -10,26 +10,27 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 00652b7d86c314d1494b3d800b5abc7e, type: 3}
-  m_Name: RedFlyer
+  m_Name: BossPayloadExploder
   m_EditorClassIdentifier: 
-  displayName: Flyer
-  faction: {fileID: 11400000, guid: 9acb1286769f641cc9ee05eccd5086e1, type: 2}
-  maxHealth: 2
-  speed: 2
-  reward: 3
-  damageToBase: 2
-  pressurePerHit: 2
-  knockbackResistance: 0
-  scale: 0.8
+  displayName: Bomb
+  faction: {fileID: 11400000, guid: 20d397e50f5a3f24bb75ac1984960296, type: 2}
+  maxHealth: 400
+  speed: 0.8
+  reward: 80
+  skillPointsLostOnHit: 200
+  pressurePerHit: 10
+  knockbackResistance: 0.88
+  canBeInstaKilledByMagic: 0
+  scale: 2.5
   useFactionColor: 1
   customColor: {r: 0, g: 0, b: 0, a: 0}
   modelPrefab: {fileID: 0}
-  tier: 1
+  tier: 2
   tierLabel: 
   icon: {fileID: 0}
   specialAttributes:
-  - {fileID: 11400000, guid: 41a3d31866f5f7b49bff15eef49bc951, type: 2}
-  description: 
-  appearWave: 18
-  minGroupSize: 3
-  maxGroupSize: 10
+  - {fileID: 11400000, guid: e3dcc10a642be794cbe460d90aaf13ef, type: 2}
+  description: Slow moving Exploding Boss
+  appearWave: 0
+  minGroupSize: 1
+  maxGroupSize: 1

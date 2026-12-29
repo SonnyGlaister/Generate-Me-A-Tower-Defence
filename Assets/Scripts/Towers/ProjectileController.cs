@@ -32,7 +32,7 @@ public class ProjectileController : MonoBehaviour
     {
         EnemyController enemy = other.GetComponentInParent<EnemyController>();
         if (enemy == null || !enemy.IsAlive) return;
-
+        if (other.gameObject.tag == "Bubble") return;
         if (hitEffect != null)
         {
 

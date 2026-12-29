@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using DG.Tweening;
 using UnityEngine;
 
@@ -20,6 +21,8 @@ public class KnockbackAttack : TowerAttack
     public override bool TryAttack()
     {
         List<EnemyController> hits = EnemyController.InRadius(transform.position, Stats.range);
+        // Remove all flying enemies from potential targetting
+        hits.RemoveAll(e => e.Definition.specialAttributes.Any(a => a is FlyingAttributeDefinition) == true);
         if (hits.Count == 0) return false;
 
         foreach (EnemyController e in hits)

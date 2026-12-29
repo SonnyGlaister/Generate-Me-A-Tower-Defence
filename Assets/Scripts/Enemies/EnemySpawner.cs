@@ -224,5 +224,27 @@ public class EnemySpawner : MonoBehaviour
 
         return generatedEnemies.ToArray();
     }
+
+
+    // Encoding for enemies who split on death. Required in EnemySpawner as the enemy being destroyed interrupts the routine.
+
+    public void SpawnSplitChildren(EnemyController parent, EnemyDefinition childDef, int childAmount, float childDelay)
+    {
+        // Store parent information which will be deleted as enemy is dead
+        Vector3 parentPosition = parent.transform.position;
+        Vector3 parentDestination = parent.agent.destination;
+        StartCoroutine(SpawnChildren(parentPosition, parentDestination, childDef, childAmount, childDelay));
+    }
+
+    private IEnumerator SpawnChildren(Vector3 parentPosition, Vector3 parentDestination, EnemyDefinition childDef, int childAmount, float childDelay)
+    { 
+        for (int i = 0; i < childAmount; i++)
+        {
+            EnemyController childClone = Instantiate(enemyPrefab, parentPosition, Quaternion.identity);
+            childClone.Init(childDef);
+            childClone.SetTargetDestination(parentDestination);
+            yield return new WaitForSeconds(childDelay);
+        }
+    }
 }
     

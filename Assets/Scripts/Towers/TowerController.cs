@@ -1,7 +1,9 @@
 using System;
 using System.Collections.Generic;
 using DG.Tweening;
+using Unity.VisualScripting;
 using UnityEngine;
+using System.Linq;
 
 public enum TargetMode { First, Last, Strongest, Closest }
 
@@ -57,7 +59,6 @@ public class TowerController : MonoBehaviour
         PerkManager pm = PerkManager.Instance;
         int tier = pm != null ? pm.TierOf(Definition) : 1;
         Stats = pm != null ? pm.StatsFor(Definition, tier) : Definition.GetTier(tier).stats.Copy();
-
         if (tier != Tier)
         {
             bool firstTime = Tier == 0;

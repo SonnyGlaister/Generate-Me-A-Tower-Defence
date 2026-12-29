@@ -8,6 +8,7 @@ TagManager:
   - Tower
   - Text
   - Base
+  - Bubble
   layers:
   - Default
   - TransparentFX

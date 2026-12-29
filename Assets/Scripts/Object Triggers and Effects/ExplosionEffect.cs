@@ -2,6 +2,8 @@
 using UnityEngine;
 using System.Collections;
 
+
+// This script defines the animation for the spherical explosion effect for all exploding objects.
 public class ExplosionEffect : MonoBehaviour
 {
     public float maxSize = 3f;

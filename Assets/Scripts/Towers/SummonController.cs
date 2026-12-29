@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using System.Linq;
 public enum SummonType { None, Spike, Bomb, Mine }
 
 public class SummonController : MonoBehaviour
@@ -43,7 +44,7 @@ public class SummonController : MonoBehaviour
         Explode();
     }
 
-    private void Explode()
+    public void Explode()
     {
         // Collider[] hitObjects = Physics.OverlapSphere(
         //     transform.position,
@@ -87,5 +88,15 @@ public class SummonController : MonoBehaviour
                 Explode();
                 break;
         }
+    }
+
+    public int GetDamage()
+    {
+        return damage;
+    }
+
+    public SummonType GetSummon()
+    {
+        return summonType;
     }
 }
