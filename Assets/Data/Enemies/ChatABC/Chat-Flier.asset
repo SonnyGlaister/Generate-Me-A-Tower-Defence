@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 00652b7d86c314d1494b3d800b5abc7e, type: 3}
+  m_Name: Chat-Flier
+  m_EditorClassIdentifier: 
+  displayName: ChatABC Flier
+  faction: {fileID: 11400000, guid: 2cb791e45d4d31040a75f55ef16bb005, type: 2}
+  maxHealth: 1
+  speed: 1
+  reward: 1
+  skillPointsLostOnHit: 1
+  pressurePerHit: 1
+  knockbackResistance: 0
+  canBeInstaKilledByMagic: 0
+  scale: 1
+  useFactionColor: 0
+  customColor: {r: 0, g: 0, b: 0, a: 0}
+  modelPrefab: {fileID: 1956312756719520098, guid: 34ae528392b3b584594e4fd80f119990, type: 3}
+  tier: 1
+  tierLabel: 
+  icon: {fileID: 0}
+  specialAttributes:
+  - {fileID: 11400000, guid: 41a3d31866f5f7b49bff15eef49bc951, type: 2}
+  description: Flying Enemy, cannot be hit by attacks that only affect the ground
+  appearWave: 13
+  minGroupSize: 3
+  maxGroupSize: 10

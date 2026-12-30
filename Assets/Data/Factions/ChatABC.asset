@@ -9,9 +9,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2ac95676264128e448551246df1fa1ec, type: 3}
-  m_Name: GreenBooster
+  m_Script: {fileID: 11500000, guid: 335a7db7a679b4504828f7099a2473ea, type: 3}
+  m_Name: ChatABC
   m_EditorClassIdentifier: 
-  radius: 2
-  boostMultiplier: 2
-  visibleAura: {fileID: 5157499432617683163, guid: ee9759b3dce70254ca95612f98037be0, type: 3}
+  displayName: 
+  color: {r: 0.21176472, g: 0.89019614, b: 0.56078434, a: 0}
+  icon: {fileID: 21300000, guid: dfb9ccb4c8ebb884c85a151d0b600243, type: 3}
