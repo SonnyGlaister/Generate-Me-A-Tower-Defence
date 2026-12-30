@@ -9,7 +9,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 09636e466494eb94b808eb1167fac2d1, type: 3}
-  m_Name: RedFlying
+  m_Script: {fileID: 11500000, guid: 335a7db7a679b4504828f7099a2473ea, type: 3}
+  m_Name: Jean-Claude
   m_EditorClassIdentifier: 
-  height: 3
+  displayName: 
+  color: {r: 0.37647063, g: 0.27058825, b: 0.18039216, a: 0}
+  icon: {fileID: 21300000, guid: a7bdc5538d5f9e44d8433bd7bc407d93, type: 3}

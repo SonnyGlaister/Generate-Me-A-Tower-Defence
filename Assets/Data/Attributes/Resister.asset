@@ -9,9 +9,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6f2a0f26e294a4543a275adf672c3282, type: 3}
-  m_Name: GreenEnergyBubble
+  m_Script: {fileID: 11500000, guid: cd6477584e8ade141b0c3b28aa27ac9d, type: 3}
+  m_Name: Resister
   m_EditorClassIdentifier: 
-  radius: 1
-  bubbleHealth: 2
-  bubblePrefab: {fileID: 8497824782915642677, guid: 2c16f930bc783384f8bd499c30fa872f, type: 3}
+  radius: 2
+  resistanceMultiplier: 1.5
+  visibleAura: {fileID: 1745900946610760260, guid: 1b8ec8bb0a4fb13439f5c59050cc0e18, type: 3}

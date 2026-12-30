@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 00652b7d86c314d1494b3d800b5abc7e, type: 3}
+  m_Name: Gronk-Exploder
+  m_EditorClassIdentifier: 
+  displayName: Gronk Exploder
+  faction: {fileID: 11400000, guid: cf84abd7234494a42b4add4f1b18dd14, type: 2}
+  maxHealth: 2
+  speed: 3
+  reward: 1
+  skillPointsLostOnHit: 1
+  pressurePerHit: 1
+  knockbackResistance: 0
+  canBeInstaKilledByMagic: 0
+  scale: 1
+  useFactionColor: 0
+  customColor: {r: 0, g: 0, b: 0, a: 0}
+  modelPrefab: {fileID: 527396709035536744, guid: 4478a5b67b6932b49b7397e5b5a36854, type: 3}
+  tier: 1
+  tierLabel: 
+  icon: {fileID: 21300000, guid: f98631ae314207546b1ade54b83d279e, type: 3}
+  specialAttributes:
+  - {fileID: 11400000, guid: ca7e286b2a949a54bb575f74752d6535, type: 2}
+  description: Explodes on death and can damage your HQ or other enemies
+  appearWave: 16
+  minGroupSize: 1
+  maxGroupSize: 4
